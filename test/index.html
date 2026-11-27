@@ -674,7 +674,7 @@ function logo(w,px){const i=document.createElement('img');i.src=LOGO[w]||'';i.wi
 function btn(label,cls,fn){const b=document.createElement('button');b.className='pill '+(cls||'');b.textContent=label;b.onclick=fn;return b}
 function renderWorldRow(){const r=$('worldRow');r.textContent='';['naruto','football','wwe'].forEach(w=>{const b=document.createElement('button');b.className='wbtn'+(w===LW?' on':'');b.append(logo(w,44));b.onclick=()=>{LW=w;renderWorldRow()};r.append(b)})}
 const TICK='✓\uFE0E';
-const CROSS='<svg width="20" height="20" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
+const CROSS='✕\uFE0E';
 function iconBtn(svg,cls,fn){const b=document.createElement('button');b.className='pill '+cls;b.innerHTML=svg;b.onclick=fn;return b}
 function reqRow(p){const d=document.createElement('div');d.className='frow';const n=document.createElement('span');n.textContent=p.username;const r=document.createElement('span');r.className='fr';r.append(iconBtn(TICK,'tick',()=>respond(p.id,true)),iconBtn(CROSS,'cross',()=>respond(p.id,false)));d.append(n,r);return d}
 function friendRow(p){const d=document.createElement('div');d.className='frow';const n=document.createElement('span');n.textContent=p.username;if(p.busy){const bz=document.createElement('span');bz.className='busy';bz.textContent='busy';n.append(bz)}
@@ -804,7 +804,7 @@ $('mBack').onclick=()=>{clearInterval(timer);$('match').classList.add('hide');};
 
 <script>
 // ===== Online bridge: feeds the server's match into the offline board =====
-const OB={holdNo:-1,holdTm:null,mid:null,world:'naruto',timer:null,tick:null,key:'',deadline:0,total:60000};
+const OB={seq:0,applied:0,busy:false,busyAt:0,dk:'',holdNo:-1,holdTm:null,mid:null,world:'naruto',timer:null,tick:null,key:'',deadline:0,total:60000};
 function obTick(){if(!OB.deadline||!G||G.over)return;const rem=Math.max(0,OB.deadline-Date.now());$('timerFill').style.width=(rem/OB.total*100)+'%';$('timer').classList.toggle('low',rem<15000)}
 function obSetWorld(world){
   const W=WORLDS[world]; D=W.D; ART=W.ART; FULL=FULLART[world]||{}; BG={};
@@ -852,7 +852,8 @@ function obShow(view,phase){
    if(!view.over&&view.phase==='def'&&la){OB.holdNo=-1;clearTimeout(OB.holdTm);setArt(sd(la),la.ch);setArt(sd(la)==='P'?'AI':'P')}
    else if(ld&&view.moveNo!==OB.holdNo){OB.holdNo=view.moveNo;clearTimeout(OB.holdTm);if(la)setArt(sd(la),la.ch);setArt(sd(ld),ld.ch);OB.holdTm=setTimeout(()=>{setArt('P');setArt('AI')},1500)}
    else if(!ld&&view.phase!=='def'&&OB.holdNo!==view.moveNo){setArt('P');setArt('AI')}}
-  OB.deadline=Date.now()+(view.left||0); OB.total=view.turnMs||60000; obTick();
+  {const dk=[view.phase,view.att,view.moveNo,view.gap,view.again,view.over].join('|');if(dk!==OB.dk||!OB.deadline){OB.dk=dk;OB.deadline=Date.now()+(view.left||0)}}
+  OB.total=view.turnMs||60000; obTick();
   const attacking=(phase==='patk'||phase==='pdef'||phase==='psac')||(!view.over&&(view.phase==='atk'||view.phase==='def'));
   const mine=view.att===me;
   $('numP').textContent=(attacking&&mine)?view.atkVal:(attacking&&!mine?'–':'–');
@@ -864,14 +865,21 @@ function obShow(view,phase){
   if(view.over){clearInterval(OB.timer);if(!OB.endPlayed){OB.endPlayed=true;stopMusic();sfx(OB.world||'naruto','e',.9)};$('endT').textContent=view.winner===me?'You win':'Opponent wins';$('endP').textContent='Match over.';$('end').classList.remove('hide')}
 }
 function obRenderAll(view){const phase=obBuild(view);obShow(view,phase);render()}
+function netOK(){const e=$('netErr');if(e)e.style.display='none'}
+function netBad(){const e=$('netErr');if(e)e.style.display='block'}
 async function obPull(){
+  if(OB.busy&&Date.now()-OB.busyAt<8000)return;
+  OB.busy=true;OB.busyAt=Date.now();const my=++OB.seq;
   try{const r=await obCall({action:'state',match_id:OB.mid});
+    netOK();
+    if(my<OB.applied)return;OB.applied=my;
     if(r.waiting){$('detail').textContent='Waiting for an opponent. Invite code: '+r.code;return}
     obRenderAll(r.view);
-  }catch(e){$('detail').textContent='Connection error: '+e.message}
+  }catch(e){netBad();$('detail').textContent='Connection error: '+e.message}
+  finally{OB.busy=false}
 }
 async function obSend(move){
-  try{const r=await obCall({action:'play',match_id:OB.mid,move});obRenderAll(r.view)}
+  const my=++OB.seq;try{const r=await obCall({action:'play',match_id:OB.mid,move});netOK();if(my>=OB.applied){OB.applied=my;obRenderAll(r.view)}}
   catch(e){$('detail').textContent='Not allowed: '+e.message;render()}
 }
 function obPlay(){const s=G.sel;if(s.c==null||s.a==null)return;obSend({type:'play',c:s.c,a:s.a,s:s.s,rep:G.P.rep})}
@@ -879,7 +887,7 @@ function obSac(){obSend({type:'sacrifice',idx:[...G.sacSel]})}
 function obCharge(i){obSend({type:'charge',c:i})}
 function obDouble(){obSend({type:'double'})}
 window.openMatch=async function(id){
-  OB.mid=id;
+  OB.mid=id;OB.dk='';OB.seq=0;OB.applied=0;OB.busy=false;OB.deadline=0;
   try{const list=await obCall({action:'my_matches'});const m=list.matches.find(x=>x.id===id);OB.world=m?m.world:'naruto'}catch(e){OB.world='naruto'}
   obSetWorld(OB.world); G=null; OB.key='';
   $('lobby').classList.add('hide');$('match').classList.add('hide');$('start').classList.add('hide');$('end').classList.add('hide');
@@ -909,6 +917,9 @@ $('again').onclick=obExit;
 $('mBack').onclick=()=>{obExit()};
 </script>
 <style>#phase,#detail,#totL{display:none !important}</style>
+<style>#lobby .pill.tick,#lobby .pill.cross{position:static!important;inset:auto!important;width:auto!important;height:auto!important;min-width:44px;border:0!important;border-radius:10px!important;background:rgba(255,255,255,.12)!important;display:inline-flex!important;align-items:center;justify-content:center;font-size:26px!important;font-weight:900!important;line-height:1;padding:4px 12px!important}
+#lobby .pill.tick{color:#3fe07a!important;-webkit-text-fill-color:#3fe07a!important}
+#lobby .pill.cross{color:#ff6b6b!important;-webkit-text-fill-color:#ff6b6b!important}</style>
+<div id="netErr" style="display:none;position:fixed;top:0;left:0;right:0;z-index:99;background:#c0392b;color:#fff;font:700 13px Poppins,sans-serif;text-align:center;padding:6px">Connection lost – retrying…</div>
 </body>
 </html>
-
