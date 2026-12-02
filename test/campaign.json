@@ -509,7 +509,7 @@
      "img": "c10",
      "music": "m04",
      "n": 3,
-     "ai": "medium",
+     "ai": "easy",
      "ally": [
       "Shino",
       "Kiba",
@@ -522,7 +522,7 @@
      ],
      "back": 0,
      "title": "Mission 3 · Ambush",
-     "label": "3v3 · Medium",
+     "label": "3v3 · Easy",
      "ov": [
       {
        "k": "avatar",
@@ -624,7 +624,7 @@
     {
      "t": "scene",
      "img": "c12",
-     "music": "m05",
+     "music": "m03",
      "ov": [
       {
        "k": "text",
@@ -698,7 +698,7 @@
     {
      "t": "battle",
      "img": "c13",
-     "music": "m05",
+     "music": "m03",
      "n": 4,
      "ai": "medium",
      "ally": [
