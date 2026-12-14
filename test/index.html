@@ -97,13 +97,16 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 .t.bgc .bgnm small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:9.5px;font-weight:500;opacity:.9;margin-top:1px}.t.bgc .bgnm{width:100%;background:rgba(10,12,24,.4);color:#fff;font-weight:800;font-size:13px;line-height:1.15;padding:3px 6px;border-radius:7px}
 .t.bgc .bgs{position:absolute;left:5px;right:5px;bottom:5px;display:flex;flex-wrap:wrap;gap:3px;z-index:2}.t.bgc .bgs span{background:rgba(10,12,24,.4);color:#fff;font-size:7.5px;font-weight:600;line-height:1.15;padding:1px 4px;border-radius:5px}.t.bgc .fov{top:42%!important}
 .t.bgc .fov{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(10,12,24,.4);color:#fff;font-weight:800;font-size:18px;line-height:1.15;padding:2px 8px;border-radius:9px;border:1px solid var(--gold);z-index:2;white-space:nowrap}.t.bgc.fin .fov::after{content:"Speciality";display:block;margin:2px auto 0;width:max-content;font-size:8.5px;line-height:1.4;font-weight:700;color:#1a1a1a;border-radius:6px;padding:0 5px;background:var(--gold)}.t.bgc.off img.bgi{filter:grayscale(.8) brightness(.6)}
+.sx{display:inline-block;width:20px;height:19px;background:var(--gold);clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);color:#1a1200;font-style:normal;font-weight:800;font-size:6px;line-height:21px;text-align:center;letter-spacing:-.2px}
+.stw{display:inline-flex;align-items:center}.stw .sx+.sx{margin-left:-3px}
+.t.bgc .bgb{flex-wrap:wrap}.t.bgc .bgb .stw{flex-basis:100%;justify-content:flex-start;margin-top:1px}.t.bgc .bgb .stw:has(.sx:only-child){flex-basis:auto;margin-top:0}
 .t.bgc .bgs span.m{background:#F5B83D;color:#1a1200}
 .t.bgc .bgnm .chips{display:flex;flex-wrap:wrap;gap:2px;margin-top:3px;font-size:8px;background:none;padding:0;border-radius:0;font-weight:500}
 .t.bgc .bgnm .chips span{background:rgba(10,12,24,.6);color:#fff;border-radius:4px;padding:0 3px;line-height:1.3;font-weight:600;font-size:8px}
 .t.bgc .tbv{position:absolute;right:5px;top:50px;background:rgba(10,12,24,.4);color:#fff;border-radius:7px;padding:2px;display:flex;flex-direction:column;gap:1px;z-index:2}
 .t.bgc .tbv div{display:flex;align-items:center;gap:2px;height:14px;padding:0 2px;font-size:10px;font-weight:700;border-radius:4px}
 .t.bgc .tbv .ico{width:12px;height:12px}.t.bgc .tbv .ico svg{width:7.5px;height:7.5px}
-.t.bgc .tbv .me{box-shadow:0 0 0 1.5px var(--gold);background:rgba(245,184,61,.22)}.t.bgc .tbv .pk{color:var(--gold)}
+.t.bgc .tbv .me{box-shadow:0 0 0 1.5px var(--gold);background:rgba(245,184,61,.22)}
 .arena .timer{height:7px;background:rgba(255,255,255,.18)}.arena .timer i{background:#F5B83D;box-shadow:0 0 6px rgba(245,184,61,.8)}.arena .timer.low i{background:#FF5A4E}
 .t.sel{border-color:#F5B83D!important;box-shadow:0 0 0 3px #F5B83D,0 0 14px rgba(245,184,61,.85)!important}.t.bgc.sel{box-shadow:inset 0 0 0 3px var(--bc,#888),0 0 0 3px #F5B83D,0 0 14px rgba(245,184,61,.85)!important}
 .t.weak::before{content:"weak";position:absolute;top:3px;right:3px;font-size:8.5px;font-weight:700;color:var(--gold);border:1px solid var(--gold);border-radius:6px;padding:0 4px;background:var(--surf);z-index:1}
@@ -446,8 +449,9 @@ const BGART={};let BG={};const BGOK={"naruto":["Itachi","Third Hokage","Naruto",
 function BGC(n){return G&&G.cfg.look==='art'&&BG[n]}
 function bgHTML(b,n,o){b.classList.add('bgc');if(o.col)b.style.setProperty('--bc',o.col);b.innerHTML=`<img class="bgi" src="${BG[n]}" alt="">`+(o.badge?`<div class="bgb">${o.badge}</div>`:'')+(o.top?`<div class="bgn">${o.top}</div>`:'')+(o.list||'')+(o.mid?`<div class="fov">${o.mid}</div>`:'')+`<div class="bgs">${o.bot||''}</div>`}
 function pills(arr){return arr.map(x=>Array.isArray(x)?`<span${x[1]?' class="m"':''}>${x[0]}</span>`:`<span>${x}</span>`).join('')}
+const stars=c=>c?'<span class="stw">'+'<i class="sx">+2</i>'.repeat(c)+'</span>':'';
 const SHORT={'Legendary Sannin':'Sannin','Weapon Master':'Weapon Mst','Art Technique':'Art Tech','Beast Partner':'Beast Prt'},sn=x=>SHORT[x]||x;
-const TBLM=()=>(G&&G.cfg.tbl)||'list',STXM=()=>(G&&G.cfg.stx)||'char';
+const TBLM=()=>(G&&G.cfg.tbl)||'off',STXM=()=>(G&&G.cfg.stx)||'char';
 function spChips(ch){return '<span class="chips">'+ch.sp.map(x=>`<span>${sn(x)}</span>`).join('')+'</span>'}
 function peakCol(a){const m=Math.max(...a.v);return ECOL[EL[a.v.indexOf(m)]]}
 let D=WORLDS.naruto.D,ART=WORLDS.naruto.ART,SL='Strength';
@@ -465,11 +469,11 @@ think:['Hmm… let me see what you’ve left me.','Cute attack. Watch this.','I�
 idle:['Still reading the cards?','I could make tea while you decide.','Take your time. I’m winning anyway.','Need me to explain the rules again?']};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const $=id=>document.getElementById(id);
-const PRESETS={easy:{t:60,n:4,calc:'on',hint:'off',ht:'strong',rs:'hand',dead:'on',deck:'shared',look:'art'},hard:{t:30,n:4,calc:'off',hint:'off',ht:'strong',rs:'off',dead:'off',deck:'shared',look:'compact'}};
+const PRESETS={easy:{t:60,n:4,calc:'on',hint:'off',ht:'strong',rs:'hand',dead:'on',deck:'shared',look:'art',tbl:'off',stx:'char'},hard:{t:30,n:4,calc:'off',hint:'off',ht:'strong',rs:'off',dead:'off',deck:'shared',look:'art',tbl:'list',stx:'spec'}};
 const RCOST={C:3,A:0,S:0};
 function artDiv(n){if(!G||G.cfg.look!=='art')return '';return ART[n]?`<div class="art" style="background-image:url(${ART[n]})"></div>`:'<div class="art none"></div>'}
 const AIDELAY=1600;
-let G=null,CUST={...PRESETS.easy,tbl:'list',stx:'char',world:'naruto'};const NEED=3,FREE_HINTS=3;
+let G=null,CUST={...PRESETS.easy,world:'naruto'};const NEED=3,FREE_HINTS=3;
 
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function draw(k,side){const mode=G.cfg.deck;let x;
@@ -639,7 +643,7 @@ function _render(){if(!G)return;{const d=$('dir'),st=statusInfo();d.textContent=
   const mt=$('myTeam');mt.style.setProperty('--n',Math.max(G.P.team.length,G.cfg.n));mt.innerHTML='';
   G.P.team.forEach((ch,i)=>{const b=document.createElement('button');const isRep=G.P.rep.C===i;
     b.className='t ch'+(sac?(G.sacSel.has(i)?' sac':''):(G.sel.c===i?' sel':''))+(hint.c===i&&!sac?' hint':'')+(isRep?' rep':'')+(ch.ch?' upg':'')+(ch.ch>=2?' sup':'')+(W.C===i&&!sac?' weak':'');
-    b.innerHTML=`<div class="top"><span class="ico" style="background:${ECOL[ch.e]}">${ICON[ch.e]}</span><span class="v">${ch.s}</span>${ch.ch?'<span class="star">'+'★'.repeat(ch.ch)+'</span>':''}</div>${artDiv(ch.n)}<div class="nm">${ch.n}</div><div class="s">${spTxt(ch)}</div>`;if(BGC(ch.n))bgHTML(b,ch.n,{col:ECOL[ch.e],badge:`<span class="ico" style="background:${ECOL[ch.e]}">${ICON[ch.e]}</span><b>${ch.s}</b>${ch.ch?'<span class="star">'+'★'.repeat(ch.ch)+'</span>':''}`,bot:`<div class="bgnm">${ch.n}${spChips(ch)}</div>`});else if(FC(ch.n))fcHTML(b,ch.n,ch.ch?'★'.repeat(ch.ch):'','st');
+    b.innerHTML=`<div class="top"><span class="ico" style="background:${ECOL[ch.e]}">${ICON[ch.e]}</span><span class="v">${ch.s}</span>${stars(ch.ch)}</div>${artDiv(ch.n)}<div class="nm">${ch.n}</div><div class="s">${spTxt(ch)}</div>`;if(BGC(ch.n))bgHTML(b,ch.n,{col:ECOL[ch.e],badge:`<span class="ico" style="background:${ECOL[ch.e]}">${ICON[ch.e]}</span><b>${ch.s}</b>${stars(ch.ch)}`,bot:`<div class="bgnm">${ch.n}${spChips(ch)}</div>`});else if(FC(ch.n))fcHTML(b,ch.n,ch.ch?'★'.repeat(ch.ch):'','st');
     b.onclick=e=>{if(G.repMode)return toggleRep('C',i);
       if(sac){G.sacSel.has(i)?G.sacSel.delete(i):G.sacSel.add(i);return render()}
       if(G.online&&G.upMode){obCharge(i);return}
