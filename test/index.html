@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <style>html,body,button,.t,.pill,.world,.modeImg,.wbtn{touch-action:manipulation;-webkit-tap-highlight-color:transparent}</style>
+<link rel="icon" type="image/png" href="icon-192-test.png">
+<link rel="apple-touch-icon" href="apple-touch-icon-test.png">
+<link rel="manifest" href="manifest-test.webmanifest">
 <title>Card Duel – TEST (campaign)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -99,8 +102,9 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 .t.bgc .fov{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(10,12,24,.4);color:#fff;font-weight:800;font-size:18px;line-height:1.15;padding:2px 8px;border-radius:9px;border:1px solid var(--gold);z-index:2;white-space:nowrap}.t.bgc.fin .fov::after{content:"Speciality";display:block;margin:2px auto 0;width:max-content;font-size:8.5px;line-height:1.4;font-weight:700;color:#1a1a1a;border-radius:6px;padding:0 5px;background:var(--gold)}.t.bgc.off img.bgi{filter:grayscale(.8) brightness(.6)}
 .t.bgc .bgn,.t.bgc .bgnm{overflow:hidden}
 .boostb{width:50px;height:50px;border-radius:50%;padding:0;border:2px solid var(--line);background:transparent;display:grid;place-items:center;flex:none}
-.boostb:not(:disabled){border-color:var(--gold);box-shadow:0 0 10px rgba(245,184,61,.7)}.boostb:disabled{opacity:.55}.boostb.hide{display:none}
+.boostb{border:0;width:50px;height:50px}.boostb:not(:disabled){filter:drop-shadow(0 0 7px rgba(255,170,50,.75))}.boostb:disabled{opacity:.7}.boostb.hide{display:none}
 .bpanel{flex:1;display:flex;flex-direction:column;gap:6px}.bpanel.hide{display:none}
+.bav{text-align:center;font-size:11.5px;font-weight:700;color:#F5B83D;margin-top:-3px}
 .bttl{font-size:12.5px;font-weight:700;text-align:center;color:#fff}
 .bopts{display:flex;justify-content:space-between;gap:6px}
 .bo{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;color:#fff;padding:0;font-size:10.5px;font-weight:600}
@@ -114,9 +118,9 @@ body.bmode.bpick #myTeam{opacity:1;pointer-events:auto}
 body.bmode.bpick #myTeam .t.bno{opacity:.3;pointer-events:none}
 body.bmode.bpick #myTeam .t:not(.bno):not(.sel){outline:2px dashed var(--gold);outline-offset:-2px}
 body.bmode .bar .in>:not(#bpanel){display:none!important}
-.sx{display:inline-block;width:20px;height:19px;background:var(--gold);clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);color:#fff;text-shadow:0 0 2px rgba(0,0,0,.6);font-style:normal;font-weight:800;font-size:6px;line-height:21px;text-align:center;letter-spacing:-.2px}
-.stw{display:inline-flex;align-items:center}.stw .sx+.sx{margin-left:-3px}
-.t.bgc .bgb{flex-wrap:wrap}.t.bgc .bgb .stw{flex-basis:100%;justify-content:flex-start;margin-top:1px}.t.bgc .bgb .stw:has(.sx:only-child){flex-basis:auto;margin-top:0}
+.sx{display:inline-block;width:17px;height:17px;background:var(--gold);clip-path:polygon(50% 0%,71% 21%,98% 35%,84% 61%,79% 90%,50% 86%,21% 90%,16% 61%,2% 35%,29% 21%);color:#fff;text-shadow:0 0 2px rgba(0,0,0,.6);font-style:normal;font-weight:800;font-size:7.5px;line-height:18px;text-align:center;letter-spacing:-.3px}
+.stw{display:inline-flex;align-items:center}.stw .sx+.sx{margin-left:-2px}
+.t.bgc .bgb{flex-wrap:nowrap;gap:3px;padding-right:4px}.t.bgc .bgb .stw{flex:none}
 .t.bgc .bgs span.m{background:#F5B83D;color:#1a1200}
 .t.bgc .bgnm .chips{display:flex;flex-wrap:wrap;gap:2px;margin-top:3px;font-size:8px;background:none;padding:0;border-radius:0;font-weight:500}
 .t.bgc .bgnm .chips span{background:rgba(10,12,24,.6);color:#fff;border-radius:4px;padding:0 3px;line-height:1.3;font-weight:600;font-size:8px}
@@ -408,7 +412,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
   <button class="pw hide" id="pwUp">Charge</button>
   <button class="pw hide" id="pwBonus">Attack twice</button>
   <button class="go" id="go" disabled>Attack</button>
-  <div class="bpanel hide" id="bpanel"><div class="bttl" id="bttl"></div><div class="bopts" id="bopts"></div><div class="bact"><button class="pw" id="bcancel">Cancel</button><button class="go" id="bconf" disabled>Confirm</button></div></div>
+  <div class="bpanel hide" id="bpanel"><div class="bttl" id="bttl"></div><div class="bav" id="bav"></div><div class="bopts" id="bopts"></div><div class="bact"><button class="pw" id="bcancel">Cancel</button><button class="go" id="bconf" disabled>Confirm</button></div></div>
 </div></div>
 <div class="ov intro" id="auth" style="display:none;align-items:center;justify-content:center"><div class="card" style="width:100%;max-width:340px">
   <h1>Card Duel</h1>
@@ -421,7 +425,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
   <button class="linkbtn" id="authToggle" style="margin-top:10px">Create a new account</button>
   <button class="mode" id="guestBtn" style="margin-top:8px"><b>Play as a guest</b></button>
 </div></div>
-<div class="ov intro" id="start"><span id="ver" style="position:absolute;left:10px;bottom:8px;font:600 11px Poppins,sans-serif;color:#fff;opacity:.85;z-index:5;pointer-events:none">v5.56</span><div class="introIn">
+<div class="ov intro" id="start"><div class="introIn">
   <img class="logo" src="../Assets%201/img_2e52ec4f35.webp" alt="Card Duel">
   <div style="text-align:center;font-size:12px;margin:4px 0">Signed in as <b id="whoami"></b> · <button class="linkbtn" id="authOut">Sign out</button></div>
   <div style="text-align:center;margin:6px 0"><button class="mode" id="onlineBtn" style="width:auto;padding:6px 14px"><b>Online play</b></button><button class="mode" id="campBtn" style="width:auto;padding:6px 14px"><b>Campaign</b></button></div>
@@ -454,6 +458,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
     <li><b>Boost:</b> block by more than you need, or sacrifice more Strength than the gap, and the extra fills your Boost ring. Spend 1 Boost to Charge a character (+2, up to twice), attack twice, or swap a character for a new one. Spend 2 Boosts to revive a character (if your team has room).</li>
     <li><b>Refresh:</b> each turn, replace one action and one special for free.</li></ol>
     <p style="text-align:center">Press and hold any card to see it in full.</p></details>
+  <div id="ver" style="text-align:center;font:600 11px Poppins,sans-serif;color:#fff;opacity:.85;padding:2px 0 6px">v5.57</div>
 </div></div>
 <div id="zoom" class="hide"><div id="zoomBody"></div></div>
 <div class="ov hide" id="camp"><div id="campIn"></div></div>
@@ -649,8 +654,11 @@ function boostDo(){if(!G||G.lock||!G.bm||G.phase!=='patk')return;const t=G.bm,P=
   else if(t==='swap'){const n=draw('C','P');if(!n){log('Character deck is empty.');return render()}P.pts-=NEED;const old=P.team[ci];discard('C',old);P.team[ci]=n;log('You use a Boost to swap '+old.n+' for '+n.n+'.');$('detail').textContent='Swapped '+old.n+' for '+n.n+'.'}
   else{const n=draw('C','P');if(!n){log('Character deck is empty.');return render()}P.pts-=2*NEED;P.team.push(n);log('You use 2 Boosts to revive: '+n.n+' joins.');$('detail').textContent='Revived: '+n.n+' joins your team.'}
   G.sel={c:null,a:null,s:null};render()}
+function boostBtnSVG(el,n){const on=n>=NEED,part=on?NEED:n%NEED,R=21,C=2*Math.PI*R,seg=C/3;let a='';
+  for(let i=0;i<3;i++)a+=`<circle cx="25" cy="25" r="${R}" fill="none" stroke="${i<part?(on?'url(#bg1)':'#a9791f'):'#3a4260'}" stroke-width="4.5" stroke-dasharray="${seg-3} ${C-seg+3}" stroke-dashoffset="${-i*seg}" transform="rotate(-90 25 25)"/>`;
+  el.innerHTML=`<svg viewBox="0 0 50 50" width="50" height="50"><defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD76A"/><stop offset="1" stop-color="#FF9A2E"/></linearGradient><radialGradient id="bg2"><stop offset="0" stop-color="${on?'#7a4a10':'#161b33'}"/><stop offset="1" stop-color="${on?'#3a1d08':'#0d1226'}"/></radialGradient></defs><circle cx="25" cy="25" r="18.5" fill="url(#bg2)"/>${a}<text x="25" y="28" text-anchor="middle" font-size="8.5" font-weight="800" letter-spacing=".4" fill="${on?'#FFE9A8':'#7d86a6'}" font-family="Poppins,sans-serif">BOOST</text></svg>`}
 function renderBoost(){if(!G)return;const can=G.phase==='patk'&&!G.lock;if(!can&&G.bm)G.bm=null;
-  const bb=$('boostBtn');bb.classList.toggle('hide',G.phase!=='patk');pts(bb,G.P.pts,40);bb.disabled=!(can&&G.P.pts>=NEED);
+  const bb=$('boostBtn');bb.classList.toggle('hide',G.phase!=='patk');boostBtnSVG(bb,G.P.pts);bb.disabled=!(can&&G.P.pts>=NEED);
   $('pwUp').classList.add('hide');$('pwBonus').classList.add('hide');
   const bm=G.bm;document.body.classList.toggle('bmode',!!bm);document.body.classList.toggle('bpick',bm==='charge'||bm==='swap');
   $('bpanel').classList.toggle('hide',!bm);
@@ -658,6 +666,7 @@ function renderBoost(){if(!G)return;const can=G.phase==='patk'&&!G.lock;if(!can&
   $('bopts').innerHTML=BOPT.map(o=>`<button class="bo${bm===o.k?' on':''}" data-k="${o.k}"${bAvail(o.k)?'':' disabled'}><span class="br">${ringSVG()}<b>${o.g}</b></span><span>${o.t}</span><span class="bc">${o.c} Boost${o.c>1?'s':''}</span></button>`).join('');
   $('bopts').querySelectorAll('button').forEach(b=>b.onclick=()=>{G.bm=b.dataset.k;G.sel={c:null,a:null,s:null};render()});
   $('bttl').textContent={menu:'Spend Boost – choose a power',charge:'Charge – tap a character',swap:'Swap – tap the character to replace',twice:'Attack twice – confirm',revive:'Revive – a new character joins'}[bm];
+  {const nb=Math.floor(G.P.pts/NEED);$('bav').textContent='Boosts available: '+nb+(G.P.pts%NEED?'  ·  '+(G.P.pts%NEED)+'/'+NEED+' towards the next':'')}
   $('bconf').disabled=bm==='menu'||((bm==='charge'||bm==='swap')&&G.sel.c==null);
   [...$('myTeam').children].forEach((b,i)=>b.classList.toggle('bno',bm==='charge'&&G.P.team[i]&&(G.P.team[i].ch||0)>=2))}
 $('boostBtn').onclick=()=>{if(!G||G.phase!=='patk'||G.lock||G.P.pts<NEED)return;G.bm='menu';G.repMode=false;G.upMode=false;G.sel={c:null,a:null,s:null};render()};
@@ -906,9 +915,10 @@ const TICK='✓\uFE0E';
 const CROSS='✕\uFE0E';
 function iconBtn(svg,cls,fn){const b=document.createElement('button');b.className='pill '+cls;b.innerHTML=svg;b.onclick=fn;return b}
 function reqRow(p){const d=document.createElement('div');d.className='frow';const n=document.createElement('span');n.textContent=p.username;const r=document.createElement('span');r.className='fr';r.append(iconBtn(TICK,'tick',()=>respond(p.id,true)),iconBtn(CROSS,'cross',()=>respond(p.id,false)));d.append(n,r);return d}
+function gcell(w,m){const s=document.createElement('span');s.style.cssText='display:inline-flex;align-items:center;gap:6px;white-space:nowrap';s.append(logo(w,28),modeBadge(m));return s}
 function friendRow(p){const d=document.createElement('div');d.className='frow';const n=document.createElement('span');n.textContent=p.username;if(p.busy){const bz=document.createElement('span');bz.className='busy';bz.textContent='busy';n.append(bz)}
   const r=document.createElement('span');r.className='fr';
-  if(p.challenge){r.append(modeBadge(p.challenge.mode),logo(p.challenge.world,28),btn('Accept','',()=>acceptMatch(p.challenge.match_id)))}
+  if(p.challenge){r.append(gcell(p.challenge.world,p.challenge.mode),btn('Accept','',()=>acceptMatch(p.challenge.match_id)))}
   else{const b=btn(p.sent?'Sent':'Challenge','',()=>challenge(p.id));if(p.sent)b.disabled=true;r.append(b)}
   d.append(n,r);return d}
 async function refresh(){
@@ -929,8 +939,9 @@ async function refresh(){
     if(WAITING_MID){const w=m.matches.find(x=>x.id===WAITING_MID);if(!w)WAITING_MID=null;else if(w.status==='active'){WAITING_MID=null;window.openMatch(w.id)}}
     const g=await call({action:'random_list'});
     const gl=$('games'); gl.textContent='';
-    if(!g.games.length){gl.textContent='No games waiting'}
-    else{const t=document.createElement('table');g.games.forEach(x=>{const tr=document.createElement('tr');const c1=document.createElement('td');c1.append(modeBadge(x.mode),logo(x.world,28));const c2=document.createElement('td');c2.textContent=x.username;const c3=document.createElement('td');c3.style.textAlign='right';c3.append(btn('Jump in','',()=>jump(x.id)));tr.append(c1,c2,c3);t.append(tr)});gl.append(t)}
+    const rows=[];if(PUBLISHED)rows.push({own:true,world:PUBLISHED.world,mode:PUBLISHED.mode,id:PUBLISHED.id});g.games.forEach(x=>rows.push(x));
+    if(!rows.length){gl.textContent='No games waiting'}
+    else{const t=document.createElement('table');rows.forEach(x=>{const tr=document.createElement('tr');const c1=document.createElement('td');c1.append(gcell(x.world,x.mode));const c2=document.createElement('td');c2.textContent=x.own?'You (waiting)':x.username;if(x.own){c2.style.color='#F5B83D';c2.style.fontWeight='700'}const c3=document.createElement('td');c3.style.textAlign='right';c3.append(x.own?btn('Cancel','red',async()=>{try{await call({action:'forfeit',match_id:x.id});WAITING_MID=null;say('Cancelled.');refresh()}catch(e){say(e.message)}}):btn('Jump in','',()=>jump(x.id)));tr.append(c1,c2,c3);t.append(tr)});gl.append(t)}
   }catch(e){say(e.message)}
 }
 async function respond(id,accept){try{await call({action:'friend_respond',user_id:id,accept});say(accept?'Friend added.':'Declined.');refresh()}catch(e){say(e.message)}}

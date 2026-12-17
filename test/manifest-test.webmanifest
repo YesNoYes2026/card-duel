@@ -1,0 +1,1 @@
+{"name": "Card Duel TEST", "short_name": "Card Duel TEST", "start_url": "./", "display": "standalone", "background_color": "#0b1030", "theme_color": "#0b1030", "icons": [{"src": "icon-192-test.png", "sizes": "192x192", "type": "image/png"}, {"src": "icon-512-test.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}]}
