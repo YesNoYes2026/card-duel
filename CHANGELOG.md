@@ -3,6 +3,7 @@ Version = 5.N, counted up from the repo commit count on 17 Dec (54 commits then)
 
 | Version | Date | Where | What |
 |---|---|---|---|
+| 6.0 | 2026-12-17 | test | Artifacts (Naruto, offline): 20 artifacts, Artifacts button and reservoir (max 9), earning by big hit / every 3rd attack / double match, Customize Off/Auto/Manual (Fun = Auto, Expert = Manual) and chance 14+/13+. Online play unchanged (artifacts off) |
 | 5.59 | 2026-12-17 | live + test | Boost menu: removed the "towards the next" text |
 | 5.58 | 2026-12-17 | live + test | Promoted everything from 5.56 and 5.57 to live (test now identical). Needs the new server function deployed for online Swap and Revive |
 | 5.57 | 2026-12-17 | test | Version number moved under How to play; own published game shown in Join list with Cancel; Fun/Expert badge beside the world logo; Card Duel logo for home icons (re-add shortcut to see it); fatter +2 stars on the same row as type and strength; Boost button: BOOST text, no counter, dim/coloured; menu shows Boosts available |
