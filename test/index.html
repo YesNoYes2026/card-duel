@@ -103,7 +103,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 .t.bgc .bgn,.t.bgc .bgnm{overflow:hidden}
 .boostb{width:50px;height:50px;border-radius:50%;padding:0;border:2px solid var(--line);background:transparent;display:grid;place-items:center;flex:none}
 .boostb{border:0;width:50px;height:50px}.boostb:not(:disabled){filter:drop-shadow(0 0 7px rgba(255,170,50,.75))}.boostb:disabled{opacity:.7}.boostb.hide{display:none}
-.artb{width:44px;height:44px;border-radius:50%;flex:none;border:2px solid #8a6bd6;background:radial-gradient(#2a1e55,#140f2e);color:#e9defc;position:relative;display:grid;place-items:center;font-size:19px;padding:0}.artb i{position:absolute;top:-5px;right:-5px;min-width:17px;height:17px;border-radius:9px;background:#F5B83D;color:#1a1a1a;font:800 10px/17px Poppins,sans-serif;text-align:center;font-style:normal}.artb.hide{display:none}.artb.lit{box-shadow:0 0 10px rgba(170,130,255,.9)}
+.artb{width:50px;height:50px;border-radius:50%;flex:none;border:0;background:transparent;padding:0;display:grid;place-items:center}.artb.hide{display:none}.artb.lit{filter:drop-shadow(0 0 7px rgba(170,130,255,.85))}.artb:not(.lit){opacity:.7}
 .apanel{position:fixed;left:8px;right:8px;bottom:calc(76px + env(safe-area-inset-bottom,0px));max-width:524px;margin:0 auto;background:rgba(12,18,52,.97);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:10px;z-index:7;color:#fff;box-shadow:0 8px 30px rgba(0,0,0,.5);max-height:62vh;overflow:auto}.apanel.hide{display:none}
 .apanel .ah{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;margin-bottom:4px}.apanel .ah button{background:none;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:8px;padding:2px 9px;font-size:11px}.apanel .as{font-size:10px;color:#AEB8D6;margin-bottom:7px}
 .agrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
@@ -413,7 +413,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 </div>
 <div class="bar"><div class="in">
   <div class="total"><div class="ph" id="phase"></div><b id="tot">–</b> <span id="totL"></span><div class="dt" id="detail"></div></div>
-  <button class="artb hide" id="artBtn" aria-label="Artifacts">✦<i id="artN">0</i></button>
+  <button class="artb hide" id="artBtn" aria-label="Artifacts"></button>
   <button class="boostb hide" id="boostBtn" aria-label="Boost"></button>
   <button class="pw hide" id="repBtn">Replace</button>
   <button class="pw hide" id="pwUp">Charge</button>
@@ -468,7 +468,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
     <li><b>Boost:</b> block by more than you need, or sacrifice more Strength than the gap, and the extra fills your Boost ring. Spend 1 Boost to Charge a character (+2, up to twice), attack twice, or swap a character for a new one. Spend 2 Boosts to revive a character (if your team has room).</li>
     <li><b>Refresh:</b> each turn, replace one action and one special for free.</li></ol>
     <p style="text-align:center">Press and hold any card to see it in full.</p></details>
-  <div id="ver" style="text-align:center;font:600 11px Poppins,sans-serif;color:#fff;opacity:.85;padding:2px 0 6px">v6.0</div>
+  <div id="ver" style="text-align:center;font:600 11px Poppins,sans-serif;color:#fff;opacity:.85;padding:2px 0 6px">v6.1</div>
 </div></div>
 <div id="zoom" class="hide"><div id="zoomBody"></div></div>
 <div class="ov hide" id="camp"><div id="campIn"></div></div>
@@ -657,7 +657,7 @@ const ADEF=[
 {id:'blades',n:'Asuma’s Chakra Blades',ic:'🗡️',cl:'Character',when:'atk',wt:'Wind',who:c=>aty(c,'Wind'),tx:'Attack +4',add:4},
 {id:'haku',n:'Haku’s Mask',ic:'🎭',cl:'Character',when:'atk',wt:'Water',who:c=>aty(c,'Water'),tx:'Attack +4',add:4},
 {id:'eye',n:'Shisui’s Eye',ic:'👁️',cl:'Character',when:'atk',wt:'Sharingan',who:c=>ahas(c,'Sharingan'),tx:'Attack: opponent’s defence −4',shisui:4},
-{id:'scythe',n:'Hidan’s Triple-Bladed Scythe',ic:'⚔️',cl:'Character',when:'atk',wt:'Fire',who:c=>aty(c,'Fire'),tx:'If it lands, the defender sacrifices at least 2 characters',sac2:1},
+{id:'scythe',n:'Hidan’s Triple-Bladed Scythe',ic:'⚔️',cl:'Character',when:'atk',wt:'Fire',who:c=>aty(c,'Fire'),tx:'Defender must sacrifice 2+ characters',sac2:1},
 {id:'robe',n:'Hokage Robe',ic:'🥼',cl:'Character',when:'def',wt:'Hokage',who:c=>ahas(c,'Hokage'),tx:'Defence +4',add:4},
 {id:'anbu',n:'Anbu Mask',ic:'🐺',cl:'Action',when:'any',tx:'Your action counts at its best type',best:1,use:(c,a)=>Math.max(...a.v)>elVal(c,a)},
 {id:'tenten',n:'Tenten’s Weapon Scroll',ic:'📜',cl:'Action',when:'any',tx:'Each matching speciality bonus +2 (double match +4)',tenten:1,use:(c,a)=>Object.keys(a.b).some(k=>c.sp.includes(k))},
@@ -706,9 +706,9 @@ function artDim(d){const kind=G.att==='P'?'atk':'def';if(d.inst)return false;if(
 function artToggle(u){const P=G.P,x=P.art.find(y=>y.u===u);if(!x)return;const d=AMAP[x.id];
   if(d.inst){if(G.phase!=='patk'||G.lock)return;artInst('P',x);return render()}
   if(artAuto('P')||artDim(d))return;if(P.armed.has(u))P.armed.delete(u);else P.armed.add(u);render()}
+function artBtnSVG(el,on){const R=21;el.innerHTML=`<svg viewBox="0 0 50 50" width="50" height="50"><defs><linearGradient id="ag1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9B0FF"/><stop offset="1" stop-color="#7B5BE0"/></linearGradient><radialGradient id="ag2"><stop offset="0" stop-color="${on?'#3a2670':'#161b33'}"/><stop offset="1" stop-color="${on?'#1c1140':'#0d1226'}"/></radialGradient></defs><circle cx="25" cy="25" r="18.5" fill="url(#ag2)"/><circle cx="25" cy="25" r="${R}" fill="none" stroke="${on?'url(#ag1)':'#3a4260'}" stroke-width="4.5"/><text x="25" y="27.6" text-anchor="middle" font-size="6.4" font-weight="800" letter-spacing=".2" fill="${on?'#EBDDFF':'#7d86a6'}" font-family="Poppins,sans-serif">ARTIFACT</text></svg>`}
 function renderArt(){const b=$('artBtn'),pn=$('apanel');if(!b)return;if(!artOn()){b.classList.add('hide');pn.classList.add('hide');return}
-  const my=(G.phase==='patk'||G.phase==='pdef')&&!G.lock&&!G.bm;b.classList.toggle('hide',!my);$('artN').textContent=G.P.art.length;
-  b.classList.toggle('lit',G.P.art.some(x=>!artDim(AMAP[x.id])));
+  const my=(G.phase==='patk'||G.phase==='pdef')&&!G.lock&&!G.bm;b.classList.toggle('hide',!my);const lit=G.P.art.some(x=>!artDim(AMAP[x.id]));b.classList.toggle('lit',lit);artBtnSVG(b,lit);
   if(!my){G.aOpen=false}pn.classList.toggle('hide',!G.aOpen);if(!G.aOpen)return;
   const man=G.cfg.art==='manual';let h='<div class="ah"><span>Artifacts · '+(man?'Manual':'Auto')+' · '+G.P.art.length+'/9</span><button id="artX">Close</button></div><div class="as">'+(man?'Tap an artifact to arm it. Armed ones apply when they fit your play and are used up then. Dimmed ones don’t fit this turn.':'Used automatically, oldest first, when they fit your play. Dimmed ones don’t fit this turn.')+'</div><div class="agrid">';
   for(let i=0;i<9;i++){const x=G.P.art[i];if(!x){h+='<div class="at empty"></div>';continue}const d=AMAP[x.id],dim=artDim(d),arm=G.P.armed.has(x.u);
