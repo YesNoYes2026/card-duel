@@ -3,6 +3,7 @@ Version = 5.N, counted up from the repo commit count on 17 Dec (54 commits then)
 
 | Version | Date | Where | What |
 |---|---|---|---|
+| 6.5 | 2026-12-17 | test | Six Diagram Sealing replaced by Kōkinjō (Gold Rope), same effect (name clash with the special Six Diagram Seal) |
 | 6.4 | 2026-12-17 | test | Clash views: Comic (attacker then defender, 4 manga panels each: character, action with strength dial, special, artifact, then score), Fight (cards collide with impact), Normal. Switch button inside the pop-up and Customize row. Offline only |
 | 6.3 | 2026-12-17 | test | Clash pop-up in Full stays 10 s or until tapped |
 | 6.2 | 2026-12-17 | test | Clash pop-up after every exchange: both plays, artifacts flying in and changing the numbers, verdict BLOCKED (+X Boost points / Exact block) or LANDED (Sacrifice X / Team falls); Customize Full / Quick / Off (Fun = Full, Expert = Quick); tap to skip. Offline only |

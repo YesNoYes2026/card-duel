@@ -534,7 +534,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
     <li><b>Boost:</b> block by more than you need, or sacrifice more Strength than the gap, and the extra fills your Boost ring. Spend 1 Boost to Charge a character (+2, up to twice), attack twice, or swap a character for a new one. Spend 2 Boosts to revive a character (if your team has room).</li>
     <li><b>Refresh:</b> each turn, replace one action and one special for free.</li></ol>
     <p style="text-align:center">Press and hold any card to see it in full.</p></details>
-  <div id="ver" style="text-align:center;font:600 11px Poppins,sans-serif;color:#fff;opacity:.85;padding:2px 0 6px">v6.4</div>
+  <div id="ver" style="text-align:center;font:600 11px Poppins,sans-serif;color:#fff;opacity:.85;padding:2px 0 6px">v6.5</div>
 </div></div>
 <div id="zoom" class="hide"><div id="zoomBody"></div></div>
 <div class="ov hide" id="camp"><div id="campIn"></div></div>
@@ -728,7 +728,7 @@ const ADEF=[
 {id:'tenten',n:'Tenten’s Weapon Scroll',ic:'📜',cl:'Action',when:'any',tx:'Each matching speciality bonus +2 (double match +4)',tenten:1,use:(c,a)=>Object.keys(a.b).some(k=>c.sp.includes(k))},
 {id:'seal',n:'Sealing Scroll',ic:'🌀',cl:'Action',when:'any',tx:'The action you play isn’t discarded',keepA:1},
 {id:'forb',n:'Forbidden Scroll',ic:'📕',cl:'Special',when:'any',needS:1,tx:'Your special works for any character, no burn',anySpec:1,use:(c,a,sp,tm)=>sp.k==='add'&&!specInfo(c,sp,tm).ok},
-{id:'six',n:'Six Diagram Sealing',ic:'☯️',cl:'Special',when:'any',rx:'seal',tx:'Seals the opponent’s special in this clash'},
+{id:'six',n:'Kōkinjō (Gold Rope)',ic:'🪢',cl:'Special',when:'any',rx:'seal',tx:'Binds the opponent’s special in this clash'},
 {id:'neck',n:'Hashirama’s Necklace',ic:'📿',cl:'Special',when:'any',needS:1,keepS:1,tx:'The special you play isn’t discarded'},
 {id:'edo',n:'Edo Tensei Scroll',ic:'⚰️',cl:'Regardless',when:'def',rx:'edo',tx:'After you sacrifice, one fallen character returns'},
 {id:'kunai',n:'Minato’s Kunai',ic:'🔱',cl:'Regardless',when:'def',rx:'gap',tx:'The gap you must cover −4'},
@@ -762,7 +762,7 @@ function artHas(side,rx){if(!artOn())return null;const P=G[side];return P.art.fi
 function artSpend(side,x,msg){const P=G[side];P.art=P.art.filter(y=>y!==x);P.armed.delete(x.u);log((side==='P'?'You use ':'Ryo uses ')+AMAP[x.id].n+': '+msg)}
 function artPre(att,def,a,d,steps){if(!artOn())return{a,d};let ch=false;
   const sh=G.fx[att].shisui;if(sh&&d>0){const o=d;d=Math.max(0,d-sh);steps.push({own:att,col:'def',id:'eye',text:'defence −'+(o-d),from:o,to:d});ch=true;log('Shisui’s Eye: the defence drops by '+sh+'.')}
-  for(const[me,opp]of[[att,def],[def,att]]){if(G.sv[opp]>0){const x=artHas(me,'seal');if(x){const k=G.sv[opp];artSpend(me,x,'the opponent’s special is sealed (−'+k+').');{const o=opp===att?a:d;if(opp===att)a=Math.max(0,a-k);else d=Math.max(0,d-k);steps.push({own:me,col:opp===att?'att':'def',id:'six',text:'special sealed −'+k,from:o,to:opp===att?a:d})}G.sv[opp]=0;ch=true}}}
+  for(const[me,opp]of[[att,def],[def,att]]){if(G.sv[opp]>0){const x=artHas(me,'seal');if(x){const k=G.sv[opp];artSpend(me,x,'the opponent’s special is bound (−'+k+').');{const o=opp===att?a:d;if(opp===att)a=Math.max(0,a-k);else d=Math.max(0,d-k);steps.push({own:me,col:opp===att?'att':'def',id:'six',text:'special bound −'+k,from:o,to:opp===att?a:d})}G.sv[opp]=0;ch=true}}}
   if(ch){setImp('impA',a);setImp('impD',d)}return{a,d}}
 function artHold(def){if(!artOn())return;const h=G.fx[def].hold;if(h){G[def].pts+=h;log((def==='P'?'Samehada: you earn ':'Samehada: Ryo earns ')+h+' Boost points.')}}
 function artKunai(att,def,a,d,steps){if(!artOn()||a<=d)return{a,d};const x=artHas(def,'gap');if(!x)return{a,d};const inc=Math.min(4,a-d);artSpend(def,x,'the gap drops by 4.');steps.push({own:def,col:'def',id:'kunai',text:'gap −'+inc,from:d,to:d+inc});d+=inc;setImp('impD',d);return{a,d}}
