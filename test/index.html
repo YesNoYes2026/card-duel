@@ -500,7 +500,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
     <li><b>Boost:</b> block by more than you need, or sacrifice more Strength than the gap, and the extra fills your Boost ring. Spend 1 Boost to Charge a character (+2, up to twice), attack twice, or swap a character for a new one. Spend 2 Boosts to revive a character (if your team has room).</li>
     <li><b>Refresh:</b> each turn, replace one action and one special for free.</li></ol>
     <p style="text-align:center">Press and hold any card to see it in full.</p></details>
-  <div id="ver" style="text-align:center;font:600 11px Poppins,sans-serif;color:#fff;opacity:.85;padding:2px 0 6px">v6.2</div>
+  <div id="ver" style="text-align:center;font:600 11px Poppins,sans-serif;color:#fff;opacity:.85;padding:2px 0 6px">v6.3</div>
 </div></div>
 <div id="zoom" class="hide"><div id="zoomBody"></div></div>
 <div class="ov hide" id="camp"><div id="campIn"></div></div>
@@ -772,7 +772,7 @@ function clashShow(att,def,a0,d0,a,d,steps,done){const gid=G,k=(G.cfg.clash||'fu
   at(t,()=>{let x;if(blocked){const X=(d-a)+hold;if(X>0){x='+'+X+' Boost points';const ring=document.createElement('div');cex.appendChild(ring);pts(ring,Df.pts,40);setTimeout(()=>{if(!fin){pts(ring,Df.pts+X,40);for(let i=0;i<8;i++){const sp=document.createElement('i');sp.className='spk';sp.style.setProperty('--x',(Math.random()*120-60)+'px');sp.style.setProperty('--y',(Math.random()*80-40)+'px');cex.appendChild(sp)}}},350*k)}else x='Exact block'}
     else x=tot<gap?'Team falls':'Sacrifice '+gap;cvl.textContent=x;cvl.className='cvl show'});t+=900;
   if(edo){at(t,()=>{cex.insertAdjacentHTML('beforeend','<div class="rise">⚰️ Edo Tensei: one character returns</div>')});t+=800}
-  at(t+500,finish)}
+  at(k===1?Math.max(t+500,10000):t+500,finish)}
 /* boost menu */
 const BOPT=[{k:'charge',t:'Charge',c:1,g:'★'},{k:'twice',t:'Attack twice',c:1,g:'2×'},{k:'swap',t:'Swap',c:1,g:'⇄'},{k:'revive',t:'Revive',c:2,g:'+'}];
 function ringSVG(){const R=19,C=2*Math.PI*R,seg=C/3;let a='';for(let i=0;i<3;i++)a+=`<circle cx="23" cy="23" r="${R}" fill="none" stroke="var(--gold)" stroke-width="4" stroke-dasharray="${seg-3} ${C-seg+3}" stroke-dashoffset="${-i*seg}" transform="rotate(-90 23 23)"/>`;return `<svg viewBox="0 0 46 46">${a}</svg>`}
