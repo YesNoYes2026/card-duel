@@ -1,5 +1,5 @@
 # Card Duel – version log
-Version = 5.N, where N is the commit number in this repo's history (GitHub shows the total next to "Commits"). It shows in white, bottom-left of the main page. Live and test show their own number. Every push is one commit, so the number rises by itself.
+Version = 5.N, counted up from the repo commit count on 17 Dec (54 commits then). Live and test show their own number; every push takes the next number. It shows in white, bottom-left of the main page.
 
 | Version | Date | Where | What |
 |---|---|---|---|
