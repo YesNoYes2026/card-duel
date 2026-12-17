@@ -3,6 +3,7 @@ Version = 5.N, counted up from the repo commit count on 17 Dec (54 commits then)
 
 | Version | Date | Where | What |
 |---|---|---|---|
+| 6.2 | 2026-12-17 | test | Clash pop-up after every exchange: both plays, artifacts flying in and changing the numbers, verdict BLOCKED (+X Boost points / Exact block) or LANDED (Sacrifice X / Team falls); Customize Full / Quick / Off (Fun = Full, Expert = Quick); tap to skip. Offline only |
 | 6.1 | 2026-12-17 | test | Artifacts button now a ring like Boost (ARTIFACT text, dim when nothing fits, lit when something does, no count); Hidan's Scythe wording |
 | 6.0 | 2026-12-17 | test | Artifacts (Naruto, offline): 20 artifacts, Artifacts button and reservoir (max 9), earning by big hit / every 3rd attack / double match, Customize Off/Auto/Manual (Fun = Auto, Expert = Manual) and chance 14+/13+. Online play unchanged (artifacts off) |
 | 5.59 | 2026-12-17 | live + test | Boost menu: removed the "towards the next" text |
