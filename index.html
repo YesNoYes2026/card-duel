@@ -458,7 +458,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
     <li><b>Boost:</b> block by more than you need, or sacrifice more Strength than the gap, and the extra fills your Boost ring. Spend 1 Boost to Charge a character (+2, up to twice), attack twice, or swap a character for a new one. Spend 2 Boosts to revive a character (if your team has room).</li>
     <li><b>Refresh:</b> each turn, replace one action and one special for free.</li></ol>
     <p style="text-align:center">Press and hold any card to see it in full.</p></details>
-  <div id="ver" style="text-align:center;font:600 11px Poppins,sans-serif;color:#fff;opacity:.85;padding:2px 0 6px">v5.58</div>
+  <div id="ver" style="text-align:center;font:600 11px Poppins,sans-serif;color:#fff;opacity:.85;padding:2px 0 6px">v5.59</div>
 </div></div>
 <div id="zoom" class="hide"><div id="zoomBody"></div></div>
 <div class="ov hide" id="camp"><div id="campIn"></div></div>
@@ -666,7 +666,7 @@ function renderBoost(){if(!G)return;const can=G.phase==='patk'&&!G.lock;if(!can&
   $('bopts').innerHTML=BOPT.map(o=>`<button class="bo${bm===o.k?' on':''}" data-k="${o.k}"${bAvail(o.k)?'':' disabled'}><span class="br">${ringSVG()}<b>${o.g}</b></span><span>${o.t}</span><span class="bc">${o.c} Boost${o.c>1?'s':''}</span></button>`).join('');
   $('bopts').querySelectorAll('button').forEach(b=>b.onclick=()=>{G.bm=b.dataset.k;G.sel={c:null,a:null,s:null};render()});
   $('bttl').textContent={menu:'Spend Boost – choose a power',charge:'Charge – tap a character',swap:'Swap – tap the character to replace',twice:'Attack twice – confirm',revive:'Revive – a new character joins'}[bm];
-  {const nb=Math.floor(G.P.pts/NEED);$('bav').textContent='Boosts available: '+nb+(G.P.pts%NEED?'  ·  '+(G.P.pts%NEED)+'/'+NEED+' towards the next':'')}
+  {const nb=Math.floor(G.P.pts/NEED);$('bav').textContent='Boosts available: '+nb}
   $('bconf').disabled=bm==='menu'||((bm==='charge'||bm==='swap')&&G.sel.c==null);
   [...$('myTeam').children].forEach((b,i)=>b.classList.toggle('bno',bm==='charge'&&G.P.team[i]&&(G.P.team[i].ch||0)>=2))}
 $('boostBtn').onclick=()=>{if(!G||G.phase!=='patk'||G.lock||G.P.pts<NEED)return;G.bm='menu';G.repMode=false;G.upMode=false;G.sel={c:null,a:null,s:null};render()};
