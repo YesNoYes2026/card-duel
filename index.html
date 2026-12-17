@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <style>html,body,button,.t,.pill,.world,.modeImg,.wbtn{touch-action:manipulation;-webkit-tap-highlight-color:transparent}</style>
-<title>Card Duel – DP5</title>
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Card Duel</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -97,9 +100,27 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 .t.bgc .bgnm small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:9.5px;font-weight:500;opacity:.9;margin-top:1px}.t.bgc .bgnm{width:100%;background:rgba(10,12,24,.4);color:#fff;font-weight:800;font-size:13px;line-height:1.15;padding:3px 6px;border-radius:7px}
 .t.bgc .bgs{position:absolute;left:5px;right:5px;bottom:5px;display:flex;flex-wrap:wrap;gap:3px;z-index:2}.t.bgc .bgs span{background:rgba(10,12,24,.4);color:#fff;font-size:7.5px;font-weight:600;line-height:1.15;padding:1px 4px;border-radius:5px}.t.bgc .fov{top:42%!important}
 .t.bgc .fov{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(10,12,24,.4);color:#fff;font-weight:800;font-size:18px;line-height:1.15;padding:2px 8px;border-radius:9px;border:1px solid var(--gold);z-index:2;white-space:nowrap}.t.bgc.fin .fov::after{content:"Speciality";display:block;margin:2px auto 0;width:max-content;font-size:8.5px;line-height:1.4;font-weight:700;color:#1a1a1a;border-radius:6px;padding:0 5px;background:var(--gold)}.t.bgc.off img.bgi{filter:grayscale(.8) brightness(.6)}
-.sx{display:inline-block;width:20px;height:19px;background:var(--gold);clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);color:#fff;text-shadow:0 0 2px rgba(0,0,0,.6);font-style:normal;font-weight:800;font-size:6px;line-height:21px;text-align:center;letter-spacing:-.2px}
-.stw{display:inline-flex;align-items:center}.stw .sx+.sx{margin-left:-3px}
-.t.bgc .bgb{flex-wrap:wrap}.t.bgc .bgb .stw{flex-basis:100%;justify-content:flex-start;margin-top:1px}.t.bgc .bgb .stw:has(.sx:only-child){flex-basis:auto;margin-top:0}
+.t.bgc .bgn,.t.bgc .bgnm{overflow:hidden}
+.boostb{width:50px;height:50px;border-radius:50%;padding:0;border:2px solid var(--line);background:transparent;display:grid;place-items:center;flex:none}
+.boostb{border:0;width:50px;height:50px}.boostb:not(:disabled){filter:drop-shadow(0 0 7px rgba(255,170,50,.75))}.boostb:disabled{opacity:.7}.boostb.hide{display:none}
+.bpanel{flex:1;display:flex;flex-direction:column;gap:6px}.bpanel.hide{display:none}
+.bav{text-align:center;font-size:11.5px;font-weight:700;color:#F5B83D;margin-top:-3px}
+.bttl{font-size:12.5px;font-weight:700;text-align:center;color:#fff}
+.bopts{display:flex;justify-content:space-between;gap:6px}
+.bo{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;color:#fff;padding:0;font-size:10.5px;font-weight:600}
+.bo .br{position:relative;width:46px;height:46px;display:grid;place-items:center;border-radius:50%}
+.bo .br svg{position:absolute;inset:0}.bo .br b{font-size:15px;color:#fff;position:relative}
+.bo .bc{font-size:9.5px;color:var(--mut);font-weight:500}
+.bo:disabled{opacity:.35}.bo.on .br{box-shadow:0 0 0 3px #F5B83D,0 0 12px rgba(245,184,61,.8)}
+.bact{display:flex;gap:8px}.bact button{flex:1;border-radius:12px;padding:10px;font-weight:700}
+body.bmode .arena,body.bmode .opp,body.bmode #myActs,body.bmode #mySpecs,body.bmode .lbl,body.bmode #myTeam{opacity:.3;pointer-events:none;transition:opacity .15s}
+body.bmode.bpick #myTeam{opacity:1;pointer-events:auto}
+body.bmode.bpick #myTeam .t.bno{opacity:.3;pointer-events:none}
+body.bmode.bpick #myTeam .t:not(.bno):not(.sel){outline:2px dashed var(--gold);outline-offset:-2px}
+body.bmode .bar .in>:not(#bpanel){display:none!important}
+.sx{display:inline-block;width:17px;height:17px;background:var(--gold);clip-path:polygon(50% 0%,71% 21%,98% 35%,84% 61%,79% 90%,50% 86%,21% 90%,16% 61%,2% 35%,29% 21%);color:#fff;text-shadow:0 0 2px rgba(0,0,0,.6);font-style:normal;font-weight:800;font-size:7.5px;line-height:18px;text-align:center;letter-spacing:-.3px}
+.stw{display:inline-flex;align-items:center}.stw .sx+.sx{margin-left:-2px}
+.t.bgc .bgb{flex-wrap:nowrap;gap:3px;padding-right:4px}.t.bgc .bgb .stw{flex:none}
 .t.bgc .bgs span.m{background:#F5B83D;color:#1a1200}
 .t.bgc .bgnm .chips{display:flex;flex-wrap:wrap;gap:2px;margin-top:3px;font-size:8px;background:none;padding:0;border-radius:0;font-weight:500}
 .t.bgc .bgnm .chips span{background:rgba(10,12,24,.6);color:#fff;border-radius:4px;padding:0 3px;line-height:1.3;font-weight:600;font-size:8px}
@@ -386,10 +407,12 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 </div>
 <div class="bar"><div class="in">
   <div class="total"><div class="ph" id="phase"></div><b id="tot">–</b> <span id="totL"></span><div class="dt" id="detail"></div></div>
+  <button class="boostb hide" id="boostBtn" aria-label="Boost"></button>
   <button class="pw hide" id="repBtn">Replace</button>
   <button class="pw hide" id="pwUp">Charge</button>
   <button class="pw hide" id="pwBonus">Attack twice</button>
   <button class="go" id="go" disabled>Attack</button>
+  <div class="bpanel hide" id="bpanel"><div class="bttl" id="bttl"></div><div class="bav" id="bav"></div><div class="bopts" id="bopts"></div><div class="bact"><button class="pw" id="bcancel">Cancel</button><button class="go" id="bconf" disabled>Confirm</button></div></div>
 </div></div>
 <div class="ov intro" id="auth" style="display:none;align-items:center;justify-content:center"><div class="card" style="width:100%;max-width:340px">
   <h1>Card Duel</h1>
@@ -402,7 +425,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
   <button class="linkbtn" id="authToggle" style="margin-top:10px">Create a new account</button>
   <button class="mode" id="guestBtn" style="margin-top:8px"><b>Play as a guest</b></button>
 </div></div>
-<div class="ov intro" id="start"><span id="ver" style="position:absolute;left:10px;bottom:8px;font:600 11px Poppins,sans-serif;color:#fff;opacity:.85;z-index:5;pointer-events:none">v5.55</span><div class="introIn">
+<div class="ov intro" id="start"><div class="introIn">
   <img class="logo" src="Assets%201/img_2e52ec4f35.webp" alt="Card Duel">
   <div style="text-align:center;font-size:12px;margin:4px 0">Signed in as <b id="whoami"></b> · <button class="linkbtn" id="authOut">Sign out</button></div>
   <div style="text-align:center;margin:6px 0"><button class="mode" id="onlineBtn" style="width:auto;padding:6px 14px"><b>Online play</b></button><button class="mode" id="campBtn" style="width:auto;padding:6px 14px"><b>Campaign</b></button></div>
@@ -432,9 +455,10 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
     <li><b>Goal:</b> wipe out your opponent’s characters.</li>
     <li><b>Hit:</b> a character plus an action. Add a special if your character has its speciality; if not, it counts as +1.</li>
     <li><b>Clash:</b> the attacker hits and the defender answers. Match or beat it and you’re safe. Fall short and you sacrifice characters whose Strength covers the gap.</li>
-    <li><b>Boost:</b> block by more than you need, or sacrifice more Strength than the gap, and the extra fills your Boost ring. Spend 1 Boost to Charge a character (+2, up to twice), attack twice, or replace a character.</li>
+    <li><b>Boost:</b> block by more than you need, or sacrifice more Strength than the gap, and the extra fills your Boost ring. Spend 1 Boost to Charge a character (+2, up to twice), attack twice, or swap a character for a new one. Spend 2 Boosts to revive a character (if your team has room).</li>
     <li><b>Refresh:</b> each turn, replace one action and one special for free.</li></ol>
     <p style="text-align:center">Press and hold any card to see it in full.</p></details>
+  <div id="ver" style="text-align:center;font:600 11px Poppins,sans-serif;color:#fff;opacity:.85;padding:2px 0 6px">v5.58</div>
 </div></div>
 <div id="zoom" class="hide"><div id="zoomBody"></div></div>
 <div class="ov hide" id="camp"><div id="campIn"></div></div>
@@ -469,7 +493,7 @@ think:['Hmm… let me see what you’ve left me.','Cute attack. Watch this.','I�
 idle:['Still reading the cards?','I could make tea while you decide.','Take your time. I’m winning anyway.','Need me to explain the rules again?']};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const $=id=>document.getElementById(id);
-const PRESETS={easy:{t:60,n:4,calc:'on',hint:'off',ht:'strong',rs:'hand',dead:'on',deck:'shared',look:'art',tbl:'off',stx:'char'},hard:{t:30,n:4,calc:'off',hint:'off',ht:'strong',rs:'off',dead:'off',deck:'shared',look:'art',tbl:'list',stx:'spec'}};
+const PRESETS={easy:{t:60,n:4,calc:'on',hint:'off',ht:'strong',rs:'hand',dead:'on',deck:'shared',look:'art',tbl:'off',stx:'char'},hard:{t:60,n:4,calc:'off',hint:'off',ht:'strong',rs:'off',dead:'off',deck:'shared',look:'art',tbl:'list',stx:'spec'}};
 const RCOST={C:3,A:0,S:0};
 function artDiv(n){if(!G||G.cfg.look!=='art')return '';return ART[n]?`<div class="art" style="background-image:url(${ART[n]})"></div>`:'<div class="art none"></div>'}
 const AIDELAY=1600;
@@ -545,11 +569,11 @@ function bestAI(opts,mode,target){if(G&&G.cfg.ai==='easy'&&opts.length){
   return best(opts,mode,target)}
 /* player turn */
 function playerTurn(kind){if(!G||G.online||G.left)return;if(!G.P.acts.some(Boolean)){if(kind==='atk'){log('You have no action cards left.');return end(true)}G.phase='pdef';setImp('impA',G.atk);setImp('impD',0);log('You have no action cards – you defend with 0.');return resolve('AI','P',G.atk,0)}
-G.phase='p'+kind;G.sel={c:null,a:null,s:null};G.lock=false;G.upMode=false;G.repMode=false;G.P.free=false;G.jabbed=false;G.hintOn=G.cfg.hint==='on';
+G.phase='p'+kind;G.sel={c:null,a:null,s:null};G.lock=false;G.upMode=false;G.repMode=false;G.bm=null;G.P.free=false;G.jabbed=false;G.hintOn=G.cfg.hint==='on';
   $('phase').textContent=kind==='atk'?'Your attack':'Defend against '+G.atk;setImp('impA',kind==='atk'?'–':G.atk);setImp('impD','–');
   const lc=G.cfg.look!=='classic';$('detail').textContent=kind==='atk'?(G.bonus.P?'Attack twice ready':(lc?'':'Pick a character, an action and (optionally) a special.')):(lc?'Match '+G.atk+' to block':'Match '+G.atk+' or more to block. Extra fills your Boost.');
   $('go').textContent=kind==='atk'?'Attack':'Defend';render();startTimer(()=>{let b=best(options('P',G.P.rep),kind==='atk'?'atk':'def',G.atk);if(!b){G.P.rep={C:null,A:null,S:null};b=best(options('P',null),kind==='atk'?'atk':'def',G.atk)}G.sel={c:b.c,a:b.a,s:b.s};log('Time out – auto-played.');confirmPlay()})}
-function confirmPlay(){if(G.lock)return;const s=G.sel;if(s.c==null||s.a==null)return;G.lock=true;G.upMode=false;G.repMode=false;stopTimer();
+function confirmPlay(){if(G.lock)return;const s=G.sel;if(s.c==null||s.a==null)return;G.lock=true;G.upMode=false;G.repMode=false;G.bm=null;stopTimer();
   const v=impact('P',s.c,s.a,s.s),desc=describe('P',s);setArt('P',G.P.team[s.c].n);showMove('P',G.P.team[s.c],G.P.acts[s.a]);useCards('P',s);applyRep('P');G.sel={c:null,a:null,s:null};
   if(G.phase==='patk'){G.atk=v;setImp('impA',v);flash('impA');log('You attack: '+desc+' = '+v);$('phase').textContent='Ryo is thinking…';$('detail').textContent='';say(pick(LINES.think));render();
     setTimeout(()=>{aiPickRep();const b=bestAI(options('AI',G.AI.rep),'def',v)||bestAI(options('AI',null),'def',v);if(!b){G.AI.rep={C:null,A:null,S:null};setImp('impD',0);log('Ryo has no action cards – defends with 0.');return resolve('P','AI',v,0)}const dv=impact('AI',b.c,b.a,b.s);const dd=describe('AI',b);setArt('AI',G.AI.team[b.c].n);showMove('AI',G.AI.team[b.c],G.AI.acts[b.a]);useCards('AI',b);applyRep('AI');
@@ -611,12 +635,48 @@ function weakest(){const P=G.P,rs=G.cfg.rs,w={C:null,A:null,S:null};if(rs==='off
 $('repBtn').onclick=()=>{if(!((G.phase==='patk'||G.phase==='pdef')&&!G.lock))return;G.repMode=!G.repMode;G.upMode=false;render()};
 $('pwBonus').onclick=()=>{if(G.online){obDouble();return}if(G.phase!=='patk'||G.lock||G.P.pts<NEED||G.bonus.P)return;G.P.pts-=NEED;G.bonus.P=true;$('detail').textContent='Attack twice – you attack again after this, with no refills.';log('You use a Boost to attack twice.');render()};
 
+
+/* boost menu */
+const BOPT=[{k:'charge',t:'Charge',c:1,g:'★'},{k:'twice',t:'Attack twice',c:1,g:'2×'},{k:'swap',t:'Swap',c:1,g:'⇄'},{k:'revive',t:'Revive',c:2,g:'+'}];
+function ringSVG(){const R=19,C=2*Math.PI*R,seg=C/3;let a='';for(let i=0;i<3;i++)a+=`<circle cx="23" cy="23" r="${R}" fill="none" stroke="var(--gold)" stroke-width="4" stroke-dasharray="${seg-3} ${C-seg+3}" stroke-dashoffset="${-i*seg}" transform="rotate(-90 23 23)"/>`;return `<svg viewBox="0 0 46 46">${a}</svg>`}
+function bAvail(k){const P=G.P,c=k==='revive'?2*NEED:NEED;if(P.pts<c)return false;
+  if(k==='charge')return P.team.some(t=>(t.ch||0)<2);
+  if(k==='twice')return !G.bonus.P;
+  if(k==='swap')return P.team.length>0;
+  if(k==='revive')return P.team.length<(G.cfg.n||4);return false}
+function boostDo(){if(!G||G.lock||!G.bm||G.phase!=='patk')return;const t=G.bm,P=G.P,ci=G.sel.c;
+  if(!bAvail(t))return;if((t==='charge'||t==='swap')&&(ci==null||!P.team[ci]))return;
+  if(t==='charge'&&(P.team[ci].ch||0)>=2)return;
+  G.bm=null;
+  if(G.online){G.sel={c:null,a:null,s:null};if(t==='twice')obSend({type:'double'});else if(t==='charge')obSend({type:'charge',c:ci});else if(t==='swap')obSend({type:'swap',c:ci});else obSend({type:'revive'});return}
+  if(t==='twice'){P.pts-=NEED;G.bonus.P=true;$('detail').textContent='Attack twice – you attack again after this, with no refills.';log('You use a Boost to attack twice.')}
+  else if(t==='charge'){const ch=P.team[ci];ch.ch=(ch.ch||0)+1;P.pts-=NEED;const nm=ch.ch===2?'Supercharge':'Charge';log(nm+': '+ch.n+' now '+cb(ch.ch)+' on hits.');$('detail').textContent=nm+' – '+ch.n+' '+cb(ch.ch)+' on hits ('+SL+' unchanged).'}
+  else if(t==='swap'){const n=draw('C','P');if(!n){log('Character deck is empty.');return render()}P.pts-=NEED;const old=P.team[ci];discard('C',old);P.team[ci]=n;log('You use a Boost to swap '+old.n+' for '+n.n+'.');$('detail').textContent='Swapped '+old.n+' for '+n.n+'.'}
+  else{const n=draw('C','P');if(!n){log('Character deck is empty.');return render()}P.pts-=2*NEED;P.team.push(n);log('You use 2 Boosts to revive: '+n.n+' joins.');$('detail').textContent='Revived: '+n.n+' joins your team.'}
+  G.sel={c:null,a:null,s:null};render()}
+function boostBtnSVG(el,n){const on=n>=NEED,part=on?NEED:n%NEED,R=21,C=2*Math.PI*R,seg=C/3;let a='';
+  for(let i=0;i<3;i++)a+=`<circle cx="25" cy="25" r="${R}" fill="none" stroke="${i<part?(on?'url(#bg1)':'#a9791f'):'#3a4260'}" stroke-width="4.5" stroke-dasharray="${seg-3} ${C-seg+3}" stroke-dashoffset="${-i*seg}" transform="rotate(-90 25 25)"/>`;
+  el.innerHTML=`<svg viewBox="0 0 50 50" width="50" height="50"><defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD76A"/><stop offset="1" stop-color="#FF9A2E"/></linearGradient><radialGradient id="bg2"><stop offset="0" stop-color="${on?'#7a4a10':'#161b33'}"/><stop offset="1" stop-color="${on?'#3a1d08':'#0d1226'}"/></radialGradient></defs><circle cx="25" cy="25" r="18.5" fill="url(#bg2)"/>${a}<text x="25" y="28" text-anchor="middle" font-size="8.5" font-weight="800" letter-spacing=".4" fill="${on?'#FFE9A8':'#7d86a6'}" font-family="Poppins,sans-serif">BOOST</text></svg>`}
+function renderBoost(){if(!G)return;const can=G.phase==='patk'&&!G.lock;if(!can&&G.bm)G.bm=null;
+  const bb=$('boostBtn');bb.classList.toggle('hide',G.phase!=='patk');boostBtnSVG(bb,G.P.pts);bb.disabled=!(can&&G.P.pts>=NEED);
+  $('pwUp').classList.add('hide');$('pwBonus').classList.add('hide');
+  const bm=G.bm;document.body.classList.toggle('bmode',!!bm);document.body.classList.toggle('bpick',bm==='charge'||bm==='swap');
+  $('bpanel').classList.toggle('hide',!bm);
+  if(!bm){[...$('myTeam').children].forEach(b=>b.classList.remove('bno'));return}
+  $('bopts').innerHTML=BOPT.map(o=>`<button class="bo${bm===o.k?' on':''}" data-k="${o.k}"${bAvail(o.k)?'':' disabled'}><span class="br">${ringSVG()}<b>${o.g}</b></span><span>${o.t}</span><span class="bc">${o.c} Boost${o.c>1?'s':''}</span></button>`).join('');
+  $('bopts').querySelectorAll('button').forEach(b=>b.onclick=()=>{G.bm=b.dataset.k;G.sel={c:null,a:null,s:null};render()});
+  $('bttl').textContent={menu:'Spend Boost – choose a power',charge:'Charge – tap a character',swap:'Swap – tap the character to replace',twice:'Attack twice – confirm',revive:'Revive – a new character joins'}[bm];
+  {const nb=Math.floor(G.P.pts/NEED);$('bav').textContent='Boosts available: '+nb+(G.P.pts%NEED?'  ·  '+(G.P.pts%NEED)+'/'+NEED+' towards the next':'')}
+  $('bconf').disabled=bm==='menu'||((bm==='charge'||bm==='swap')&&G.sel.c==null);
+  [...$('myTeam').children].forEach((b,i)=>b.classList.toggle('bno',bm==='charge'&&G.P.team[i]&&(G.P.team[i].ch||0)>=2))}
+$('boostBtn').onclick=()=>{if(!G||G.phase!=='patk'||G.lock||G.P.pts<NEED)return;G.bm='menu';G.repMode=false;G.upMode=false;G.sel={c:null,a:null,s:null};render()};
+$('bcancel').onclick=()=>{G.bm=null;render()};$('bconf').onclick=boostDo;
 /* render */
-function pts(el,n){const full=Math.floor(n/NEED),part=n%NEED,R=13,C=2*Math.PI*R,seg=C/NEED;let arcs='';
+function pts(el,n,px){px=px||34;const full=Math.floor(n/NEED),part=n%NEED,R=13,C=2*Math.PI*R,seg=C/NEED;let arcs='';
   for(let i=0;i<NEED;i++)arcs+=`<circle cx="16" cy="16" r="${R}" fill="none" stroke="${i<part?'var(--gold)':'var(--line)'}" stroke-width="4" stroke-dasharray="${seg-2.5} ${C-seg+2.5}" stroke-dashoffset="${-i*seg}" transform="rotate(-90 16 16)"/>`;
-  el.innerHTML=`<svg viewBox="0 0 32 32" width="34" height="34" aria-label="${full} Boost, ${part} of ${NEED} towards the next">${arcs}<text x="16" y="20.5" text-anchor="middle" font-size="12" font-weight="800" fill="${full?'var(--gold)':'var(--mut)'}" font-family="Poppins,sans-serif">${full}</text></svg>`}
+  el.innerHTML=`<svg viewBox="0 0 32 32" width="${px}" height="${px}" aria-label="${full} Boost, ${part} of ${NEED} towards the next">${arcs}<text x="16" y="20.5" text-anchor="middle" font-size="12" font-weight="800" fill="${full?'var(--gold)':'var(--mut)'}" font-family="Poppins,sans-serif">${full}</text></svg>`}
 function arrowSync(){const go=$('go'),d=$('dir');if(!G||!go||!d)return;go.style.display='';const st=statusInfo();d.textContent=st[0];d.className='dir '+st[1];d.onclick=null}
-function render(){_render();if(G){requestAnimationFrame(fitText);arrowSync()}}
+function render(){_render();if(G){requestAnimationFrame(fitText);arrowSync();renderBoost()}}
 function statusInfo(){
   if(!G||G.over)return['','wait'];
   const ph=G.phase,ag=G.second?' Again':'';
@@ -644,7 +704,7 @@ function _render(){if(!G)return;{const d=$('dir'),st=statusInfo();d.textContent=
   G.P.team.forEach((ch,i)=>{const b=document.createElement('button');const isRep=G.P.rep.C===i;
     b.className='t ch'+(sac?(G.sacSel.has(i)?' sac':''):(G.sel.c===i?' sel':''))+(hint.c===i&&!sac?' hint':'')+(isRep?' rep':'')+(ch.ch?' upg':'')+(ch.ch>=2?' sup':'')+(W.C===i&&!sac?' weak':'');
     b.innerHTML=`<div class="top"><span class="ico" style="background:${ECOL[ch.e]}">${ICON[ch.e]}</span><span class="v">${ch.s}</span>${stars(ch.ch)}</div>${artDiv(ch.n)}<div class="nm">${ch.n}</div><div class="s">${spTxt(ch)}</div>`;if(BGC(ch.n))bgHTML(b,ch.n,{col:ECOL[ch.e],badge:`<span class="ico" style="background:${ECOL[ch.e]}">${ICON[ch.e]}</span><b>${ch.s}</b>${stars(ch.ch)}`,bot:`<div class="bgnm">${ch.n}${spChips(ch)}</div>`});else if(FC(ch.n))fcHTML(b,ch.n,ch.ch?'★'.repeat(ch.ch):'','st');
-    b.onclick=e=>{if(G.repMode)return toggleRep('C',i);
+    b.onclick=e=>{if(G.bm==='charge'||G.bm==='swap'){if(G.bm==='charge'&&(ch.ch||0)>=2)return;G.sel={c:i,a:null,s:null};return render()}if(G.repMode)return toggleRep('C',i);
       if(sac){G.sacSel.has(i)?G.sacSel.delete(i):G.sacSel.add(i);return render()}
       if(G.online&&G.upMode){obCharge(i);return}
       if(G.upMode&&(ch.ch||0)>=2)G.upMode=false;
@@ -718,7 +778,7 @@ $('logBtn').onclick=()=>$('log').classList.toggle('open');$('logBtn2').onclick=(
   const $=id=>document.getElementById(id);
   let mode='signin';
   function showAuth(){ $('auth').style.display='flex'; $('start').classList.add('hide'); }
-  function hideAuth(){ $('auth').style.display='none'; $('start').classList.remove('hide'); }
+  function hideAuth(){ $('auth').style.display='none'; if(!(typeof G!=='undefined'&&G&&!G.over)) $('start').classList.remove('hide'); }
   function render(){
     const up=mode==='signup';
     $('authUser').style.display=up?'block':'none';
@@ -820,6 +880,7 @@ $('logBtn').onclick=()=>$('log').classList.toggle('open');$('logBtn2').onclick=(
 <div class="ov intro hide" id="lobby"><div style="max-width:380px;margin:0 auto">
 <h1 style="color:#fff;margin:0 0 6px">Online</h1>
 <div class="wrow" id="worldRow"></div>
+<div class="wrow" id="modeRow"></div><p id="modeNote" style="font-size:12px;margin:2px 0 6px"></p>
 <p id="lobMsg" style="font-size:13px;min-height:18px;margin:4px 0;color:#fff"></p>
 <div id="resumeRow"></div>
 <div class="card"><h3>Add a friend</h3>
@@ -837,7 +898,10 @@ $('logBtn').onclick=()=>$('log').classList.toggle('open');$('logBtn2').onclick=(
 (function(){
 const sb=window.CDsb; const $=id=>document.getElementById(id);
 const LOGO={naruto:'data:image/webp;base64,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',football:'data:image/webp;base64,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',wwe:'data:image/webp;base64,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'};
-let LW='naruto', WAITING_MID=null, PUBLISHED=null;
+let LW='naruto', LM='fun', WAITING_MID=null, PUBLISHED=null;
+const MODENOTE={fun:'Fun: calculator and impact numbers on, 60 s turns.',expert:'Expert: no calculator, no hints, 60 s turns.'};
+function modeBadge(m){const s=document.createElement('span');s.textContent=m==='expert'?'Expert':'Fun';s.title=MODENOTE[m==='expert'?'expert':'fun'];s.style.cssText='font-size:10.5px;font-weight:700;border:1px solid #9aa3b8;border-radius:8px;padding:1px 6px;margin-right:6px;white-space:nowrap';return s}
+function renderModeRow(){const r=$('modeRow');r.textContent='';['fun','expert'].forEach(m=>{const b=document.createElement('button');b.className='pill';b.textContent=m==='fun'?'Fun game':'Expert game';b.style.cssText='flex:1;padding:8px'+(m===LM?';background:#F5B83D !important;color:#1a1200 !important;font-weight:800':'');b.onclick=()=>{LM=m;renderModeRow()};r.append(b)});$('modeNote').textContent=MODENOTE[LM]}
 function say(t){const e=$('lobMsg');e.textContent=t||'';if(t)e.scrollIntoView({block:'center',behavior:'smooth'})}
 async function call(body){
   const {data,error}=await sb.functions.invoke('game',{body});
@@ -851,9 +915,10 @@ const TICK='✓\uFE0E';
 const CROSS='✕\uFE0E';
 function iconBtn(svg,cls,fn){const b=document.createElement('button');b.className='pill '+cls;b.innerHTML=svg;b.onclick=fn;return b}
 function reqRow(p){const d=document.createElement('div');d.className='frow';const n=document.createElement('span');n.textContent=p.username;const r=document.createElement('span');r.className='fr';r.append(iconBtn(TICK,'tick',()=>respond(p.id,true)),iconBtn(CROSS,'cross',()=>respond(p.id,false)));d.append(n,r);return d}
+function gcell(w,m){const s=document.createElement('span');s.style.cssText='display:inline-flex;align-items:center;gap:6px;white-space:nowrap';s.append(logo(w,28),modeBadge(m));return s}
 function friendRow(p){const d=document.createElement('div');d.className='frow';const n=document.createElement('span');n.textContent=p.username;if(p.busy){const bz=document.createElement('span');bz.className='busy';bz.textContent='busy';n.append(bz)}
   const r=document.createElement('span');r.className='fr';
-  if(p.challenge){r.append(logo(p.challenge.world,28),btn('Accept','',()=>acceptMatch(p.challenge.match_id)))}
+  if(p.challenge){r.append(gcell(p.challenge.world,p.challenge.mode),btn('Accept','',()=>acceptMatch(p.challenge.match_id)))}
   else{const b=btn(p.sent?'Sent':'Challenge','',()=>challenge(p.id));if(p.sent)b.disabled=true;r.append(b)}
   d.append(n,r);return d}
 async function refresh(){
@@ -874,18 +939,19 @@ async function refresh(){
     if(WAITING_MID){const w=m.matches.find(x=>x.id===WAITING_MID);if(!w)WAITING_MID=null;else if(w.status==='active'){WAITING_MID=null;window.openMatch(w.id)}}
     const g=await call({action:'random_list'});
     const gl=$('games'); gl.textContent='';
-    if(!g.games.length){gl.textContent='No games waiting'}
-    else{const t=document.createElement('table');g.games.forEach(x=>{const tr=document.createElement('tr');const c1=document.createElement('td');c1.append(logo(x.world,28));const c2=document.createElement('td');c2.textContent=x.username;const c3=document.createElement('td');c3.style.textAlign='right';c3.append(btn('Jump in','',()=>jump(x.id)));tr.append(c1,c2,c3);t.append(tr)});gl.append(t)}
+    const rows=[];if(PUBLISHED)rows.push({own:true,world:PUBLISHED.world,mode:PUBLISHED.mode,id:PUBLISHED.id});g.games.forEach(x=>rows.push(x));
+    if(!rows.length){gl.textContent='No games waiting'}
+    else{const t=document.createElement('table');rows.forEach(x=>{const tr=document.createElement('tr');const c1=document.createElement('td');c1.append(gcell(x.world,x.mode));const c2=document.createElement('td');c2.textContent=x.own?'You (waiting)':x.username;if(x.own){c2.style.color='#F5B83D';c2.style.fontWeight='700'}const c3=document.createElement('td');c3.style.textAlign='right';c3.append(x.own?btn('Cancel','red',async()=>{try{await call({action:'forfeit',match_id:x.id});WAITING_MID=null;say('Cancelled.');refresh()}catch(e){say(e.message)}}):btn('Jump in','',()=>jump(x.id)));tr.append(c1,c2,c3);t.append(tr)});gl.append(t)}
   }catch(e){say(e.message)}
 }
 async function respond(id,accept){try{await call({action:'friend_respond',user_id:id,accept});say(accept?'Friend added.':'Declined.');refresh()}catch(e){say(e.message)}}
 async function acceptMatch(id){try{const r=await call({action:'join',match_id:id});WAITING_MID=null;window.openMatch(r.match_id||id)}catch(e){say(e.message);refresh()}}
 async function jump(id){try{const r=await call({action:'join',match_id:id});WAITING_MID=null;window.openMatch(r.match_id||id)}catch(e){say(e.message);refresh()}}
-async function challenge(id){try{const r=await call({action:'create_match',friend_id:id,world:LW,n:4,deck:'shared'});WAITING_MID=r.match_id||null;say('Challenge sent. Waiting for them to accept.');refresh()}catch(e){say(e.message)}}
-$('createBtn').onclick=async()=>{try{const r=await call({action:'create_match',random:true,world:LW,n:4,deck:'shared'});WAITING_MID=r.match_id||null;say('Published. Waiting for someone to jump in.');refresh()}catch(e){say(e.message)}};
+async function challenge(id){try{const r=await call({action:'create_match',friend_id:id,world:LW,mode:LM,n:4,deck:'shared'});WAITING_MID=r.match_id||null;say('Challenge sent. Waiting for them to accept.');refresh()}catch(e){say(e.message)}}
+$('createBtn').onclick=async()=>{try{const r=await call({action:'create_match',random:true,world:LW,mode:LM,n:4,deck:'shared'});WAITING_MID=r.match_id||null;say('Published. Waiting for someone to jump in.');refresh()}catch(e){say(e.message)}};
 $('cancelBtn').onclick=async()=>{if(!PUBLISHED)return;try{await call({action:'forfeit',match_id:PUBLISHED.id});WAITING_MID=null;say('Cancelled.');refresh()}catch(e){say(e.message)}};
 $('findBtn').onclick=async()=>{try{const r=await call({action:'find_user',username:$('findName').value.trim()});await call({action:'friend_request',user_id:r.user.id});say('Request sent to '+r.user.username+'.');$('findName').value='';refresh()}catch(e){say(e.message)}};
-$('onlineBtn').onclick=()=>{$('lobby').classList.remove('hide');say('');renderWorldRow();refresh()};
+$('onlineBtn').onclick=()=>{$('lobby').classList.remove('hide');say('');renderWorldRow();renderModeRow();refresh()};
 $('lobBack').onclick=()=>$('lobby').classList.add('hide');
 setInterval(()=>{if(!$('lobby').classList.contains('hide'))refresh()},4000);
 })();
@@ -1001,12 +1067,12 @@ function obBuild(view){
   }
   const key=[view.phase,view.att,view.atkVal,view.gap,mine.team.length,theirs.team.length,view.log.length].join('|');
   if(!G||!G.online){
-    G={cfg:{look:'art',calc:'on',hint:'off',ht:'strong',rs:'hand',dead:'on',deck:'shared',n:4,t:60,world:OB.world},
+    G={cfg:OB.mode==='expert'?{...PRESETS.hard,n:4,t:60,world:OB.world}:{look:'art',calc:'on',hint:'off',ht:'strong',rs:'hand',dead:'on',deck:'shared',n:4,t:60,tbl:'off',stx:'char',world:OB.world},
        online:true,empty:false,deck:{C:[],A:[],S:[]},disc:{C:[],A:[],S:[]},
        sel:{c:null,a:null,s:null},sacSel:new Set(),lock:false,upMode:false,repMode:false,bonus:{P:false,AI:false}};
   }
   const changed=key!==OB.key; OB.key=key;
-  if(changed){G.sel={c:null,a:null,s:null};G.sacSel=new Set();G.upMode=false;G.lock=false;G.repMode=false;}
+  if(changed){G.sel={c:null,a:null,s:null};G.sacSel=new Set();G.upMode=false;G.lock=false;G.repMode=false;G.bm=null;}
   const rep=(changed||!G.P||!G.P.rep)?{C:null,A:null,S:null}:G.P.rep;
   G.second=!!view.again; G.wait=view.over?'':(view.phase==='atk'&&view.att!==me)?'Awaiting Attack'+(view.again?' Again':''):(view.phase==='def'&&view.att===me)?'Awaiting Defence'+(view.again?' Again':''):(view.phase==='sac'&&view.sacSide!==me)?'Awaiting Sacrifice':'';
   G.phase=phase; G.att=view.att===me?'P':'AI'; G.atk=view.atkVal; G.gap=view.gap; G.over=view.over;
@@ -1068,7 +1134,7 @@ function obCharge(i){obSend({type:'charge',c:i})}
 function obDouble(){obSend({type:'double'})}
 window.openMatch=async function(id){
   OB.mid=id;OB.dk='';OB.seq=0;OB.applied=0;OB.busy=false;OB.deadline=0;
-  try{const list=await obCall({action:'my_matches'});const m=list.matches.find(x=>x.id===id);OB.world=m?m.world:'naruto'}catch(e){OB.world='naruto'}
+  try{const list=await obCall({action:'my_matches'});const m=list.matches.find(x=>x.id===id);OB.world=m?m.world:'naruto';OB.mode=m&&m.mode==='expert'?'expert':'fun'}catch(e){OB.world='naruto';OB.mode='fun'}
   stopTimer(); obSetWorld(OB.world); G=null; OB.key=''; OB.sig=''; OB.lastAtt=null; OB.sending=false;
   $('lobby').classList.add('hide');$('match').classList.add('hide');$('start').classList.add('hide');$('end').classList.add('hide');
   ac();try{turnBuf()}catch(e){} clearInterval(OB.timer); clearInterval(OB.tick); stopMusic(); OB.endPlayed=false;

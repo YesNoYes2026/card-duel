@@ -3,6 +3,7 @@ Version = 5.N, counted up from the repo commit count on 17 Dec (54 commits then)
 
 | Version | Date | Where | What |
 |---|---|---|---|
+| 5.58 | 2026-12-17 | live + test | Promoted everything from 5.56 and 5.57 to live (test now identical). Needs the new server function deployed for online Swap and Revive |
 | 5.57 | 2026-12-17 | test | Version number moved under How to play; own published game shown in Join list with Cancel; Fun/Expert badge beside the world logo; Card Duel logo for home icons (re-add shortcut to see it); fatter +2 stars on the same row as type and strength; Boost button: BOOST text, no counter, dim/coloured; menu shows Boosts available |
 | 5.56 | 2026-12-17 | test | Boost menu (Charge, Attack twice, Swap, Revive); online Fun/Expert choice with badge; Expert timer 60 s; names cut off when too long; start-page fix |
 | 5.55 | 2026-12-17 | live | Version number added (content as 5.52) |
