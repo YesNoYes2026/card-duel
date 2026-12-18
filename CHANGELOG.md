@@ -3,6 +3,7 @@ Version = 5.N, counted up from the repo commit count on 17 Dec (54 commits then)
 
 | Version | Date | Where | What |
 |---|---|---|---|
+| 6.8 | 2026-12-18 | test | Boost button is only on or dimmed (no part-ring); top status text wraps; total number beside the Artifact button smaller |
 | 6.7 | 2026-12-18 | test | Event screens (sacrifice with who fell/spared/returned, Charge, Attack twice, Swap, Revive); Attack twice capped at 2 per turn; artifacts redesigned as disruptors (extra attack, silence, bind, crush, return, freeze, lock, spare, keep; no more +/- numbers); comic view: B&W with colour corners, taller crops, full dial with 'x of max'; fight view: names + values, block/vaporise/crack/shatter animations; Edo line moved off the verdict |
 | 6.6 | 2026-12-18 | test | Full clash pop-up holds 15 s (was 10) or until tapped |
 | 6.5 | 2026-12-17 | test | Six Diagram Sealing replaced by Kōkinjō (Gold Rope), same effect (name clash with the special Six Diagram Seal) |
