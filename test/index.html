@@ -605,7 +605,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
     <li><b>Boost:</b> block by more than you need, or sacrifice more Strength than the gap, and the extra fills your Boost ring. Spend 1 Boost to Charge a character (+2, up to twice), attack twice, or swap a character for a new one. Spend 2 Boosts to revive a character (if your team has room).</li>
     <li><b>Refresh:</b> each turn, replace one action and one special for free.</li></ol>
     <p style="text-align:center">Press and hold any card to see it in full.</p></details>
-  <div id="ver" style="text-align:center;font:600 11px Poppins,sans-serif;color:#fff;opacity:.85;padding:2px 0 6px">v6.11</div>
+  <div id="ver" style="text-align:center;font:600 11px Poppins,sans-serif;color:#fff;opacity:.85;padding:2px 0 6px">v6.12</div>
 </div></div>
 <div id="zoom" class="hide"><div id="zoomBody"></div></div>
 <div class="ov hide" id="camp"><div id="campIn"></div></div>
@@ -775,16 +775,16 @@ function endStats(win){const S=G.st,P=S.P,A=S.AI,tm=Math.round((Date.now()-G.t00
   const tile=(t,lbl,w)=>{const x=top(t);return '<div class="etc '+(w?'w':'l')+'"><i>'+lbl+'</i>'+(x?(BG[x.n]?'<img src="'+BG[x.n]+'" alt="">':'')+'<b>'+x.n+'</b><span>'+Math.round(x.v)+' impact</span>':'<span>–</span>')+'</div>'};
   const sec=x=>Math.round(x.secA)+' / '+Math.round(x.secD);
   return '<table><colgroup><col style="width:22px"><col><col style="width:66px"><col style="width:66px"></colgroup><thead><tr><th>#</th><th>Stat</th><th>You</th><th>Ryo</th></tr></thead><tbody>'
-  +R('Attack / defence rounds','',P.ar+' / '+P.dr,A.ar+' / '+A.dr)
-  +R('Damage created','sum of your attacks',P.dmg,A.dmg)
-  +R('Full boosts collected','',Math.floor(P.pe/NEED),Math.floor(A.pe/NEED))
+  +R('Attack rounds','',P.ar,A.ar)
+  +R('Total Damage','',P.dmg,A.dmg)
+  +R('Boosts Earned','',Math.floor(P.pe/NEED),Math.floor(A.pe/NEED))
   +R('Biggest attack','',P.bigA,A.bigA)
-  +R('Biggest successful block','',P.bigB,A.bigB)
+  +R('Biggest Defence','',P.bigB,A.bigB)
   +R('Swaps','card / boost',P.swc+' / '+P.swb,A.swc+' / '+A.swb)
   +R('Revives','card / boost',P.rvc+' / '+P.rvb,A.rvc+' / '+A.rvb)
-  +R('Charges','charge / super',P.ch+' / '+P.sch,A.ch+' / '+A.sch)
+  +R('Charges','⭐ / ⭐ ⭐',P.ch+' / '+P.sch,A.ch+' / '+A.sch)
   +R('Attack twice','',P.tw,A.tw)
-  +R('Hits with active special','',pc(P),pc(A))
+  +R('Hit incl. Specials','',pc(P),pc(A))
   +R('Specials burned / replaced','',P.burn+' / '+P.rep,A.burn+' / '+A.rep)
   +R('Maxed action hits','normal / charged / super',tri(P.mx),tri(A.mx))
   +R('Maxed action + special','normal / charged / super',tri(P.mxs),tri(A.mxs))
