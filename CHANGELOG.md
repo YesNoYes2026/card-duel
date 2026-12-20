@@ -3,6 +3,7 @@ Version = 5.N, counted up from the repo commit count on 17 Dec (54 commits then)
 
 | Version | Date | Where | What |
 |---|---|---|---|
+| 6.14 | 2026-12-20 | test | Fight Stats card: top strip (Rounds, Fight time, Characters Used), This fight / All time / Record per world and AI level, saved to your account (table fight_stats); Rounds = two clashes (each side attacks once), Full Stats row 1 renamed Attacks |
 | 6.13 | 2026-12-20 | test | Verdict comic: black dividers only; end screen: Fight Stats card on random Konoha art + Full Stats, new Characters Used, Maxed Hit single number, renames (Biggest Attack / Biggest Block); sacrifice screen now shows attack vs defence and what you played |
 | 6.12 | 2026-12-19 | test | Stats screen wording: Attack rounds (attacks only), Total Damage, Boosts Earned, Biggest Defence, Charges shown as ⭐ / ⭐ ⭐, Hit incl. Specials |
 | 6.11 | 2026-12-19 | test | End-of-fight stats screen replaces the empty result screen (offline games): 15 numbered rows, You vs Ryo — rounds, damage created, full boosts, biggest attack, biggest block, swaps and revives (card / boost), charges, attack twice, special hit %, specials burned / replaced, maxed action hits and maxed action + special hits (normal / charged / super), seconds attacking / defending, fight time — plus top character by impact (winner green, loser red); Play again (same settings) and Home buttons |
