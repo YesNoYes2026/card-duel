@@ -218,7 +218,6 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 .mp.in{opacity:1;transform:none;transition:transform .28s cubic-bezier(.2,1.5,.4,1),opacity .12s}
 .mp .sl{opacity:0}.mp.hit .sl{animation:slfl .6s ease-out both}@keyframes slfl{0%{opacity:0}25%{opacity:.95}100%{opacity:.35}}
 .mp .sfxg{opacity:0;transform:scale(.3);transform-box:fill-box;transform-origin:center}.mp.hit .sfxg{animation:sfxp .45s cubic-bezier(.2,1.7,.4,1) .1s both}@keyframes sfxp{to{opacity:1;transform:scale(1) rotate(-6deg)}}
-.mp.full .bd{stroke:#F5B83D;stroke-width:2.4}
 .mp .mvv{font:900 9px Poppins,sans-serif;fill:#FFD84A;stroke:#000;stroke-width:1.3px;paint-order:stroke}
 .mp .cap{font:800 3.3px Poppins,sans-serif;fill:#111}
 .fsfx{position:absolute;left:-75px;top:-90px;width:150px;height:150px;z-index:6;animation:sfxq .5s cubic-bezier(.2,1.7,.4,1) both}@keyframes sfxq{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
@@ -378,7 +377,7 @@ body.lc .t .nm{overflow-wrap:normal!important;word-break:normal}
 .howto ol{padding-left:20px;margin:6px 0}
 #end .card{background:rgba(12,18,52,.9);color:#fff;border-color:rgba(255,255,255,.2)}
 #end.ov{background:rgba(5,8,25,.6)}
-#endS table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed;margin:8px 0 4px}#endS th{font-size:11px;font-weight:600;color:#9aa3c7;text-align:left;padding:4px 2px;border-bottom:1px solid rgba(255,255,255,.25)}#endS th:nth-child(3),#endS th:nth-child(4){text-align:right}#endS td{padding:7px 2px;border-bottom:1px solid rgba(255,255,255,.1)}#endS td:nth-child(1){color:#8c93b8;font-size:11px}#endS td:nth-child(3),#endS td:nth-child(4){text-align:right;font-weight:700;white-space:nowrap}#endS small{display:inline;color:#9aa3c7;font-size:11px;font-weight:400;margin-left:6px}
+#endS table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed;margin:8px 0 4px}#endS th{font-size:11px;font-weight:600;color:#9aa3c7;text-align:left;padding:4px 2px;border-bottom:1px solid rgba(255,255,255,.25)}#endS th:nth-child(3),#endS th:nth-child(4){text-align:right}#endS td{padding:7px 2px;border-bottom:1px solid rgba(255,255,255,.1)}#endS td:nth-child(1){color:#8c93b8;font-size:11px}#endS td:nth-child(3),#endS td:nth-child(4){text-align:right;font-weight:700;white-space:nowrap}#endS .fsc{border-radius:14px;padding:12px 12px 10px;background-size:cover;background-position:center;border:1px solid rgba(255,255,255,.25);margin-top:10px}#endS h2{margin:0;font-size:16px}#endS .fsh{margin:16px 0 0}#endS small{display:inline;color:#9aa3c7;font-size:11px;font-weight:400;margin-left:6px}
 .etr p{margin:12px 0 8px;font-size:12px;color:#9aa3c7}.etr>div{display:grid;grid-template-columns:1fr 1fr;gap:8px}.etc{border-radius:10px;padding:8px 6px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px}.etc.w{background:rgba(60,200,120,.16);border:1px solid rgba(60,200,120,.5)}.etc.l{background:rgba(235,80,80,.16);border:1px solid rgba(235,80,80,.5)}.etc i{font-style:normal;font-size:11px;color:#9aa3c7}.etc img{width:56px;height:84px;object-fit:cover;border-radius:6px}.etc b{font-size:13px}.etc span{font-size:12px;color:#c9d0ee}
 .endb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.endb .mode{margin:0;background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.3)}.endb .mode span{display:block;font-size:11px;color:#9aa3c7;margin-top:2px}
 
@@ -605,7 +604,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
     <li><b>Boost:</b> block by more than you need, or sacrifice more Strength than the gap, and the extra fills your Boost ring. Spend 1 Boost to Charge a character (+2, up to twice), attack twice, or swap a character for a new one. Spend 2 Boosts to revive a character (if your team has room).</li>
     <li><b>Refresh:</b> each turn, replace one action and one special for free.</li></ol>
     <p style="text-align:center">Press and hold any card to see it in full.</p></details>
-  <div id="ver" style="text-align:center;font:600 11px Poppins,sans-serif;color:#fff;opacity:.85;padding:2px 0 6px">v6.12</div>
+  <div id="ver" style="text-align:center;font:600 11px Poppins,sans-serif;color:#fff;opacity:.85;padding:2px 0 6px">v6.13</div>
 </div></div>
 <div id="zoom" class="hide"><div id="zoomBody"></div></div>
 <div class="ov hide" id="camp"><div id="campIn"></div></div>
@@ -723,7 +722,7 @@ if(kind==='atk'){G.fx={P:{},AI:{}};G.sv={P:0,AI:0};G.pl={P:null,AI:null}}G.phase
   $('go').textContent=kind==='atk'?'Attack':'Defend';render();startTimer(()=>{let b=best(options('P',G.P.rep),kind==='atk'?'atk':'def',G.atk);if(!b){G.P.rep={C:null,A:null,S:null};b=best(options('P',null),kind==='atk'?'atk':'def',G.atk)}G.sel={c:b.c,a:b.a,s:b.s};log('Time out – auto-played.');confirmPlay()})}
 function fxTxt(){const f=G.fx&&G.att!=='P'&&G.fx[G.att];if(!f)return'';const t=[];if(f.frozen&&f.frozen.length)t.push('Frozen: '+f.frozen.map(c=>c.n).join(', '));if(f.locked&&f.locked.length)t.push(f.locked.length+' action cards locked');if(f.silence)t.push('Specials silenced');return t.length?' · '+t.join(' · '):''}
 function confirmPlay(){if(G.lock)return;const s=G.sel;if(s.c==null||s.a==null)return;G.lock=true;if(G.st&&G.tp){G.st.P[G.phase==='patk'?'secA':'secD']+=(Date.now()-G.tp)/1000;G.tp=0}G.upMode=false;G.repMode=false;G.bm=null;stopTimer();
-  const v=impact('P',s.c,s.a,s.s),desc=describe('P',s);setArt('P',G.P.team[s.c].n);showMove('P',G.P.team[s.c],G.P.acts[s.a]);{const _c=G.P.team[s.c],_a=G.P.acts[s.a],_atk=G.phase==='patk';useCards('P',s);if(_atk)artEarn('P',_c,_a,v)}applyRep('P');G.sel={c:null,a:null,s:null};
+  const v=impact('P',s.c,s.a,s.s),desc=describe('P',s);G.dsc=desc+' = '+v;setArt('P',G.P.team[s.c].n);showMove('P',G.P.team[s.c],G.P.acts[s.a]);{const _c=G.P.team[s.c],_a=G.P.acts[s.a],_atk=G.phase==='patk';useCards('P',s);if(_atk)artEarn('P',_c,_a,v)}applyRep('P');G.sel={c:null,a:null,s:null};
   if(G.phase==='patk'){G.atk=v;setImp('impA',v);flash('impA');log('You attack: '+desc+' = '+v);$('phase').textContent='Ryo is thinking…';$('detail').textContent='';say(pick(LINES.think));render();
     setTimeout(()=>{aiPickRep();const b=bestAI(options('AI',G.AI.rep),'def',v)||bestAI(options('AI',null),'def',v);if(!b){G.AI.rep={C:null,A:null,S:null};setImp('impD',0);log('Ryo has no action cards – defends with 0.');return resolve('P','AI',v,0)}const dv=impact('AI',b.c,b.a,b.s);const dd=describe('AI',b);setArt('AI',G.AI.team[b.c].n);showMove('AI',G.AI.team[b.c],G.AI.acts[b.a]);useCards('AI',b);applyRep('AI');
       setImp('impD',dv);flash('impD');log('Ryo defends: '+dd+' = '+dv);resolve('P','AI',v,dv)},AIDELAY);
@@ -751,7 +750,7 @@ function resolve0(att,def,a,d){if(!G||G.online||G.left)return;
   if(a>=14&&att==='AI')say(pick(LINES.big));
   if(tot<gap){const fell=T.filter((_,i)=>i!==ex);fell.forEach(t=>discard('C',t));G[def].team=ex>=0?[T[ex]]:[];log((def==='P'?'You':'Ryo')+' can’t cover a gap of '+gap+' – the whole team falls.');render();const sp=G.spareC;G.spareC=null;return evShow({k:'sac',side:def,fallen:fell,spared:sp,gap,sur:0,team:true},()=>next(),1300)}
   if(def==='AI'){G.phase='aisac';const idx=bestSubset(T,gap,G.minSac,ex),names=idx.map(i=>T[i].n);const sur=idx.reduce((x,i)=>x+T[i].s,0)-gap;gain('AI',sur);if(sur>0)log('Ryo’s sacrifice over-covers by '+sur+': +'+sur+' Boost points.');const rm=kill('AI',idx);const ret=artEdo('AI',rm);$('phase').textContent='Gap of '+gap;$('detail').textContent='Ryo sacrifices '+names.join(' + ')+'.';log('Gap '+gap+': Ryo sacrifices '+names.join(', ')+'.');say(pick(LINES.iLose));render();const sp=G.spareC;G.spareC=null;return evShow({k:'sac',side:'AI',fallen:rm,spared:sp,gap,sur,ret},()=>next(),1700)}
-  G.phase='psac';G.sacSel=new Set();$('phase').textContent='Gap of '+gap+' – sacrifice';$('detail').textContent='Tap characters whose '+SL+' adds up to '+gap+' or more'+(G.minSac>1?' (at least 2 characters).':'.');$('go').textContent='Sacrifice';say(pick(LINES.youLose));render();
+  G.phase='psac';G.sacSel=new Set();$('phase').textContent='Gap of '+gap+' – sacrifice';$('detail').textContent='Attack '+a+' vs your defence '+d+(G.dsc?' ('+G.dsc+')':'')+'. Tap characters whose '+SL+' adds up to '+gap+' or more'+(G.minSac>1?' (at least 2 characters).':'.');$('go').textContent='Sacrifice';say(pick(LINES.youLose));render();
   startTimer(()=>{G.sacSel=new Set(bestSubset(G.P.team,gap,G.minSac,G.P.team.indexOf(G.spareC)));confirmSac()})}
 function confirmSac(){const T=G.P.team,sum=[...G.sacSel].reduce((x,i)=>x+T[i].s,0);if(sum<G.gap||G.sacSel.size<(G.minSac||1))return;stopTimer();const names=[...G.sacSel].map(i=>T[i].n);const sur=sum-G.gap;gain('P',sur);if(sur>0)log('Your sacrifice over-covers by '+sur+': +'+sur+' Boost points.');const rm=kill('P',[...G.sacSel]),ret=artEdo('P',rm),sp=G.spareC;G.spareC=null;log('Gap '+G.gap+': you sacrifice '+names.join(', ')+'.');G.phase='';render();evShow({k:'sac',side:'P',fallen:rm,spared:sp,gap:G.gap,sur,ret},()=>next(),600)}
 function kill(side,idx){const T=G[side].team,rm=[];idx.sort((a,b)=>b-a).forEach(i=>{rm.push(T[i]);discard('C',T[i]);T.splice(i,1)});return rm}
@@ -765,36 +764,26 @@ function next(){if(!G||G.online||G.left)return;setArt('P');setArt('AI');const ke
 function aiUtil(evs){const P=G.AI,add=e=>{if(e&&evs)evs.push(e)};P.specs.forEach((s,i)=>{if(!utilOK('AI',s))return;if(s.k==='revive'&&P.team.length<G.cfg.n)add(useUtil('AI',i));else if(s.k==='swap'&&P.team.length>1){let w=0;P.team.forEach((t,j)=>{if(power(t)<power(P.team[w]))w=j});if(power(P.team[w])<5)add(useUtil('AI',i,w))}})}
 function aiSpend(evs){const P=G.AI;if(P.pts<NEED)return;if(G.cfg.ai==='easy'&&Math.random()<.5)return;const cand=P.team.filter(t=>(t.ch||0)<2);if(!cand.length&&(G.second||G.bonus.AI))return;P.pts-=NEED;
   if(cand.length){const t=cand.reduce((b,x)=>power(x)>power(b)?x:b);t.ch=(t.ch||0)+1;G.st.AI[t.ch===2?'sch':'ch']++;log('Ryo '+(t.ch===2?'supercharges ':'charges ')+t.n+' ('+cb(t.ch)+').');say(pick(LINES.upgrade));if(evs)evs.push({k:'charge',side:'AI',ch:t,lvl:t.ch})}else{G.bonus.AI=true;G.st.AI.tw++;log('Ryo will attack twice.');say(pick(LINES.bonus));if(evs)evs.push({k:'twice',side:'AI'})}}
-function mkSt(){return{ar:0,dr:0,dmg:0,bigA:0,bigB:0,pe:0,swc:0,swb:0,rvc:0,rvb:0,ch:0,sch:0,tw:0,pl:0,spA:0,burn:0,rep:0,mx:[0,0,0],mxs:[0,0,0],secA:0,secD:0,imp:{}}}
+function mkSt(){return{ar:0,dr:0,dmg:0,bigA:0,bigB:0,pe:0,swc:0,swb:0,rvc:0,rvb:0,ch:0,sch:0,tw:0,pl:0,spA:0,burn:0,rep:0,mx:[0,0,0],mxs:[0,0,0],secA:0,secD:0,imp:{},cu:0,on:new Set()}}
 function gain(side,n){G[side].pts+=n;if(G.st&&n>0)G.st[side].pe+=n}
 function stPlay(att,def,a,d){const S=G.st;if(!S)return;S[att].ar++;S[def].dr++;S[att].dmg+=a;if(a>S[att].bigA)S[att].bigA=a;if(d>=a&&d>S[def].bigB)S[def].bigB=d;
   [[att,a],[def,d]].forEach(([sd,v])=>{const pl=G.pl[sd],t=S[sd];if(!pl)return;t.pl++;if(pl.sk==='add')t.spA++;if(pl.sk==='burn')t.burn++;const k=Math.min(2,pl.st||0);if(pl.mxd){t.mx[k]++;if(pl.sk==='add')t.mxs[k]++}t.imp[pl.c]=(t.imp[pl.c]||0)+v})}
-function endStats(win){const S=G.st,P=S.P,A=S.AI,tm=Math.round((Date.now()-G.t00)/1000),n=[0];
-  const R=(l,sub,a,b)=>{n[0]++;return '<tr><td>'+n[0]+'</td><td>'+l+(sub?'<small>'+sub+'</small>':'')+'</td><td>'+a+'</td><td>'+b+'</td></tr>'},tri=a=>a.join(' / '),pc=t=>t.pl?Math.round(100*t.spA/t.pl)+'%':'–';
+function endStats(win){const S=G.st,P=S.P,A=S.AI,tm=Math.round((Date.now()-G.t00)/1000),tri=a=>a.join(' / '),pc=t=>t.pl?Math.round(100*t.spA/t.pl)+'%':'–';
   const top=t=>{let b=null;for(const k in t.imp)if(!b||t.imp[k]>t.imp[b])b=k;return b?{n:b,v:t.imp[b]}:null};
   const tile=(t,lbl,w)=>{const x=top(t);return '<div class="etc '+(w?'w':'l')+'"><i>'+lbl+'</i>'+(x?(BG[x.n]?'<img src="'+BG[x.n]+'" alt="">':'')+'<b>'+x.n+'</b><span>'+Math.round(x.v)+' impact</span>':'<span>–</span>')+'</div>'};
-  const sec=x=>Math.round(x.secA)+' / '+Math.round(x.secD);
-  return '<table><colgroup><col style="width:22px"><col><col style="width:66px"><col style="width:66px"></colgroup><thead><tr><th>#</th><th>Stat</th><th>You</th><th>Ryo</th></tr></thead><tbody>'
-  +R('Attack rounds','',P.ar,A.ar)
-  +R('Total Damage','',P.dmg,A.dmg)
-  +R('Boosts Earned','',Math.floor(P.pe/NEED),Math.floor(A.pe/NEED))
-  +R('Biggest attack','',P.bigA,A.bigA)
-  +R('Biggest Defence','',P.bigB,A.bigB)
-  +R('Swaps','card / boost',P.swc+' / '+P.swb,A.swc+' / '+A.swb)
-  +R('Revives','card / boost',P.rvc+' / '+P.rvb,A.rvc+' / '+A.rvb)
-  +R('Charges','⭐ / ⭐ ⭐',P.ch+' / '+P.sch,A.ch+' / '+A.sch)
-  +R('Attack twice','',P.tw,A.tw)
-  +R('Hit incl. Specials','',pc(P),pc(A))
-  +R('Specials burned / replaced','',P.burn+' / '+P.rep,A.burn+' / '+A.rep)
-  +R('Maxed action hits','normal / charged / super',tri(P.mx),tri(A.mx))
-  +R('Maxed action + special','normal / charged / super',tri(P.mxs),tri(A.mxs))
-  +R('Seconds attacking / defending','',sec(P),'–')
-  +R('Total fight time','','<span class="ecol">'+Math.floor(tm/60)+':'+String(tm%60).padStart(2,'0')+'</span>','')
-  +'</tbody></table><div class="etr"><p>'+(n[0]+1)+' · Top character by total impact</p><div>'+tile(P,'You',win)+tile(A,'Ryo',!win)+'</div></div>'}
+  const sec=x=>Math.round(x.secA)+' / '+Math.round(x.secD),ft=Math.floor(tm/60)+':'+String(tm%60).padStart(2,'0');
+  const L=[['Attack rounds','',P.ar,A.ar],['Total Damage','',P.dmg,A.dmg],['Boosts Earned','',Math.floor(P.pe/NEED),Math.floor(A.pe/NEED)],['Biggest Attack','',P.bigA,A.bigA],['Biggest Block','',P.bigB,A.bigB],
+   ['Swaps','card / boost',P.swc+' / '+P.swb,A.swc+' / '+A.swb],['Revives','card / boost',P.rvc+' / '+P.rvb,A.rvc+' / '+A.rvb],['Charges','⭐ / ⭐ ⭐',P.ch+' / '+P.sch,A.ch+' / '+A.sch],['Attack twice','',P.tw,A.tw],
+   ['Hit incl. Specials','',pc(P),pc(A)],['Specials burned / replaced','',P.burn+' / '+P.rep,A.burn+' / '+A.rep],['Maxed action hits','normal / charged / super',tri(P.mx),tri(A.mx)],
+   ['Maxed Hit','action + Special',P.mxs[0]+P.mxs[1]+P.mxs[2],A.mxs[0]+A.mxs[1]+A.mxs[2]],['Seconds attacking / defending','',sec(P),'–'],['Characters Used','',P.cu,A.cu],['Total fight time','',ft,'']];
+  const tbl=pick=>'<table><colgroup><col style="width:22px"><col><col style="width:66px"><col style="width:66px"></colgroup><thead><tr><th>#</th><th>Stat</th><th>You</th><th>Ryo</th></tr></thead><tbody>'+L.map((r,i)=>pick&&!pick.includes(i+1)?'':'<tr><td>'+(i+1)+'</td><td>'+r[0]+(r[1]?'<small>'+r[1]+'</small>':'')+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>').join('')+'</tbody></table>';
+  const tiles='<div class="etr"><p>'+(L.length+1)+' · Top character by total impact</p><div>'+tile(P,'You',win)+tile(A,'Ryo',!win)+'</div></div>';
+  const bg=1+Math.floor(Math.random()*5);
+  return '<div class="fsc" style="background-image:linear-gradient(rgba(8,10,28,.55),rgba(8,10,28,.86)),url(img/fs'+bg+'.webp)"><h2>Fight Stats</h2>'+tbl([1,2,4,8,10,13,15,16])+tiles+'</div><h2 class="fsh">Full Stats</h2>'+tbl()+tiles}
 function end(deckOut){stopTimer();if(G&&(G.online||G.left))return;let win=!G.AI.team.length,msg=win?'Ryo’s team is out of characters.':'Your team is out of characters.';
   if(deckOut){const sp=G.P.team.reduce((x,t)=>x+t.s,0),sa=G.AI.team.reduce((x,t)=>x+t.s,0);win=sp>sa||(sp===sa&&G.P.team.length>=G.AI.team.length);msg='Action cards finished. '+SL+' left: you '+sp+', Ryo '+sa+'.'}
   if(G.cfg.camp){G.over=true;stopMusic();sfx(G.cfg.world||'naruto','e',.9);render();return campEnd(win)}
-  $('endT').textContent=win?'You win':'Ryo wins';$('endP').textContent=msg;try{$('endS').innerHTML=endStats(win)}catch(e){$('endS').innerHTML=''}$('again2').classList.remove('hide');say(pick(win?LINES.lose:LINES.win));$('end').classList.remove('hide');G.over=true;stopMusic();sfx(G.cfg.world||'naruto','e',.9);render()}
+  $('endT').textContent=win?'You win':'Ryo wins';$('endP').textContent='';try{$('endS').innerHTML=endStats(win)}catch(e){$('endS').innerHTML=''}$('again2').classList.remove('hide');say(pick(win?LINES.lose:LINES.win));$('end').classList.remove('hide');G.over=true;stopMusic();sfx(G.cfg.world||'naruto','e',.9);render()}
 
 /* spending */
 $('pwUp').onclick=()=>{if(G.phase!=='patk'||G.lock||G.P.pts<NEED)return;G.upMode=!G.upMode;G.repMode=false;$('detail').textContent=G.upMode?'Tap a character to charge: +2 on every hit, +3 on their Speciality cards (max twice).':'';render()};
@@ -1107,7 +1096,7 @@ function pts(el,n,px){px=px||34;const full=Math.floor(n/NEED),part=n%NEED,R=13,C
   for(let i=0;i<NEED;i++)arcs+=`<circle cx="16" cy="16" r="${R}" fill="none" stroke="${i<part?'var(--gold)':'var(--line)'}" stroke-width="4" stroke-dasharray="${seg-2.5} ${C-seg+2.5}" stroke-dashoffset="${-i*seg}" transform="rotate(-90 16 16)"/>`;
   el.innerHTML=`<svg viewBox="0 0 32 32" width="${px}" height="${px}" aria-label="${full} Boost, ${part} of ${NEED} towards the next">${arcs}<text x="16" y="20.5" text-anchor="middle" font-size="12" font-weight="800" fill="${full?'var(--gold)':'var(--mut)'}" font-family="Poppins,sans-serif">${full}</text></svg>`}
 function arrowSync(){const go=$('go'),d=$('dir');if(!G||!go||!d)return;go.style.display='';const st=statusInfo();d.textContent=st[0];d.className='dir '+st[1];d.onclick=null}
-function render(){_render();if(G){requestAnimationFrame(fitText);arrowSync();renderBoost();renderArt()}}
+function render(){_render();if(G&&G.st){['P','AI'].forEach(sd=>{const t=G.st[sd],now=new Set(G[sd].team.map(c=>c.n));now.forEach(n=>{if(!t.on.has(n))t.cu++});t.on=now})}if(G){requestAnimationFrame(fitText);arrowSync();renderBoost();renderArt()}}
 function statusInfo(){
   if(!G||G.over)return['','wait'];
   const ph=G.phase,ag=G.second?' Again':'';
