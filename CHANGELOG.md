@@ -3,6 +3,7 @@ Version = 5.N, counted up from the repo commit count on 17 Dec (54 commits then)
 
 | Version | Date | Where | What |
 |---|---|---|---|
+| 6.15 | 2026-12-23 | test | Fight clock pauses when you leave the page; new boost power Refresh Hand (1 Boost, replaces all 4 Actions + 4 Specials); artifacts off by default in Fun, Expert and Customize (still selectable) |
 | 6.14 | 2026-12-20 | test | Fight Stats card: top strip (Rounds, Fight time, Characters Used), This fight / All time / Record per world and AI level, saved to your account (table fight_stats); Rounds = two clashes (each side attacks once), Full Stats row 1 renamed Attacks |
 | 6.13 | 2026-12-20 | test | Verdict comic: black dividers only; end screen: Fight Stats card on random Konoha art + Full Stats, new Characters Used, Maxed Hit single number, renames (Biggest Attack / Biggest Block); sacrifice screen now shows attack vs defence and what you played |
 | 6.12 | 2026-12-19 | test | Stats screen wording: Attack rounds (attacks only), Total Damage, Boosts Earned, Biggest Defence, Charges shown as ⭐ / ⭐ ⭐, Hit incl. Specials |

@@ -604,7 +604,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
     <li><b>Boost:</b> block by more than you need, or sacrifice more Strength than the gap, and the extra fills your Boost ring. Spend 1 Boost to Charge a character (+2, up to twice), attack twice, or swap a character for a new one. Spend 2 Boosts to revive a character (if your team has room).</li>
     <li><b>Refresh:</b> each turn, replace one action and one special for free.</li></ol>
     <p style="text-align:center">Press and hold any card to see it in full.</p></details>
-  <div id="ver" style="text-align:center;font:600 11px Poppins,sans-serif;color:#fff;opacity:.85;padding:2px 0 6px">v6.14</div>
+  <div id="ver" style="text-align:center;font:600 11px Poppins,sans-serif;color:#fff;opacity:.85;padding:2px 0 6px">v6.15</div>
 </div></div>
 <div id="zoom" class="hide"><div id="zoomBody"></div></div>
 <div class="ov hide" id="camp"><div id="campIn"></div></div>
@@ -639,8 +639,9 @@ think:['Hmm… let me see what you’ve left me.','Cute attack. Watch this.','I�
 idle:['Still reading the cards?','I could make tea while you decide.','Take your time. I’m winning anyway.','Need me to explain the rules again?']};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const $=id=>document.getElementById(id);
-const PRESETS={easy:{t:60,n:4,calc:'on',hint:'off',ht:'strong',rs:'hand',dead:'on',deck:'shared',look:'art',tbl:'off',stx:'char',art:'auto',ach:'std',clash:'full',cview:'comic'},hard:{t:60,n:4,calc:'off',hint:'off',ht:'strong',rs:'off',dead:'off',deck:'shared',look:'art',tbl:'list',stx:'spec',art:'manual',ach:'std',clash:'quick',cview:'comic'}};
+const PRESETS={easy:{t:60,n:4,calc:'on',hint:'off',ht:'strong',rs:'hand',dead:'on',deck:'shared',look:'art',tbl:'off',stx:'char',art:'off',ach:'std',clash:'full',cview:'comic'},hard:{t:60,n:4,calc:'off',hint:'off',ht:'strong',rs:'off',dead:'off',deck:'shared',look:'art',tbl:'list',stx:'spec',art:'off',ach:'std',clash:'quick',cview:'comic'}};
 const RCOST={C:3,A:0,S:0};
+let HID=0,HT=0;function tnow(){return Date.now()-HID-(HT?Date.now()-HT:0)}document.addEventListener('visibilitychange',()=>{if(document.hidden){if(!HT)HT=Date.now()}else if(HT){HID+=Date.now()-HT;HT=0}});
 function artDiv(n){if(!G||G.cfg.look!=='art')return '';return ART[n]?`<div class="art" style="background-image:url(${ART[n]})"></div>`:'<div class="art none"></div>'}
 const AIDELAY=1600;
 let G=null,CUST={...PRESETS.easy,world:'naruto'};const NEED=3,FREE_HINTS=3;
@@ -683,7 +684,7 @@ async function music(w){stopMusic();if(MUTED||!SND[w]||!ac())return;try{const b=
 function stopMusic(){try{MUS&&MUS.stop()}catch(e){}MUS=null}
 function muteIcon(){const b=$('muteBtn');if(b){b.textContent=MUTED?'🔇':'🔊';b.setAttribute('aria-label',MUTED?'Sound off':'Sound on')}}
 function newGame(cfg){stopMusic();ac();try{turnBuf()}catch(e){}document.body.classList.add('ingame');const W=WORLDS[cfg.world||'naruto'];D=W.D;ART=W.ART;FULL=FULLART[cfg.world||'naruto']||{};BG={};(BGOK[cfg.world||'naruto']||[]).forEach(n=>{if(W.ART[n])BG[n]=W.ART[n]});Object.assign(BG,BGART[cfg.world||'naruto']||{});if(cfg.camp){D=cfg.camp.D(D);ART={...ART,...cfg.camp.art};Object.assign(BG,cfg.camp.art)}EL=D.EL;EK=W.ek;SL=W.str;buildStat();if(cfg.camp)cfg.camp.after();if(!Object.keys(W.ART).length&&cfg.look==='art')cfg={...cfg,look:'compact'};document.body.classList.toggle('lc',cfg.look!=='classic');document.body.classList.toggle('la',cfg.look==='art');
-  G={cfg,empty:false,deck:{C:shuffle(D.C),A:shuffle(D.A),S:shuffle(D.S)},disc:{C:[],A:[],S:[]},att:'P',phase:'',sel:{c:null,a:null,s:null},atk:0,gap:0,sacSel:new Set(),lock:false,upMode:false,bonus:{P:false,AI:false},fx:{P:{},AI:{}},sv:{P:0,AI:0},pl:{P:null,AI:null},aOpen:false,st:{P:mkSt(),AI:mkSt()},t00:Date.now()};
+  G={cfg,empty:false,deck:{C:shuffle(D.C),A:shuffle(D.A),S:shuffle(D.S)},disc:{C:[],A:[],S:[]},att:'P',phase:'',sel:{c:null,a:null,s:null},atk:0,gap:0,sacSel:new Set(),lock:false,upMode:false,bonus:{P:false,AI:false},fx:{P:{},AI:{}},sv:{P:0,AI:0},pl:{P:null,AI:null},aOpen:false,st:{P:mkSt(),AI:mkSt()},t00:tnow()};
   for(const side of['P','AI']){G[side]={team:[],acts:[],specs:[],pts:0,hints:FREE_HINTS,rep:{C:null,A:null,S:null},art:[],armed:new Set(),na:0};for(let i=0;i<cfg.n;i++){if(!cfg.camp)G[side].team.push(draw('C',side));G[side].acts.push(draw('A',side));G[side].specs.push(draw('S',side))}}
   if(cfg.camp){const T=cfg.camp.teams;for(const s of['P','AI'])G[s].team=T[s].map(x=>({...x}));const nm=new Set([...T.P,...T.AI].map(x=>x.n));G.deck.C=shuffle(D.C.filter(c=>!nm.has(c.n)));G.camp=cfg.camp}{const lb=$('campLeave');if(lb)lb.style.display=cfg.camp?'':'none'}
   $('log').innerHTML='';say(pick(LINES.start));$('start').classList.add('hide');$('end').classList.add('hide');G.over=false;{const w=cfg.world||'naruto';sfx(w,'s',.9,()=>music(w))}playerTurn('atk');
@@ -715,13 +716,13 @@ function bestAI(opts,mode,target){if(G&&G.cfg.ai==='easy'&&opts.length){
   return best(opts,mode,target)}
 /* player turn */
 function playerTurn(kind){if(!G||G.online||G.left)return;if(!G.P.acts.some(Boolean)){if(kind==='atk'){log('You have no action cards left.');return end(true)}G.phase='pdef';setImp('impA',G.atk);setImp('impD',0);log('You have no action cards – you defend with 0.');return resolve('AI','P',G.atk,0)}
-if(kind==='atk'){G.fx={P:{},AI:{}};G.sv={P:0,AI:0};G.pl={P:null,AI:null}}G.phase='p'+kind;G.tp=Date.now();G.sel={c:null,a:null,s:null};G.lock=false;G.upMode=false;G.repMode=false;G.bm=null;G.P.free=false;G.jabbed=false;G.hintOn=G.cfg.hint==='on';
+if(kind==='atk'){G.fx={P:{},AI:{}};G.sv={P:0,AI:0};G.pl={P:null,AI:null}}G.phase='p'+kind;G.tp=tnow();G.sel={c:null,a:null,s:null};G.lock=false;G.upMode=false;G.repMode=false;G.bm=null;G.P.free=false;G.jabbed=false;G.hintOn=G.cfg.hint==='on';
   $('phase').textContent=kind==='atk'?'Your attack':'Defend against '+G.atk;setImp('impA',kind==='atk'?'–':G.atk);setImp('impD','–');
   const lc=G.cfg.look!=='classic';$('detail').textContent=kind==='atk'?(G.bonus.P?'Attack twice ready':(lc?'':'Pick a character, an action and (optionally) a special.')):(lc?'Match '+G.atk+' to block':'Match '+G.atk+' or more to block. Extra fills your Boost.');
   if(kind==='def')$('detail').textContent+=fxTxt();
   $('go').textContent=kind==='atk'?'Attack':'Defend';render();startTimer(()=>{let b=best(options('P',G.P.rep),kind==='atk'?'atk':'def',G.atk);if(!b){G.P.rep={C:null,A:null,S:null};b=best(options('P',null),kind==='atk'?'atk':'def',G.atk)}G.sel={c:b.c,a:b.a,s:b.s};log('Time out – auto-played.');confirmPlay()})}
 function fxTxt(){const f=G.fx&&G.att!=='P'&&G.fx[G.att];if(!f)return'';const t=[];if(f.frozen&&f.frozen.length)t.push('Frozen: '+f.frozen.map(c=>c.n).join(', '));if(f.locked&&f.locked.length)t.push(f.locked.length+' action cards locked');if(f.silence)t.push('Specials silenced');return t.length?' · '+t.join(' · '):''}
-function confirmPlay(){if(G.lock)return;const s=G.sel;if(s.c==null||s.a==null)return;G.lock=true;if(G.st&&G.tp){G.st.P[G.phase==='patk'?'secA':'secD']+=(Date.now()-G.tp)/1000;G.tp=0}G.upMode=false;G.repMode=false;G.bm=null;stopTimer();
+function confirmPlay(){if(G.lock)return;const s=G.sel;if(s.c==null||s.a==null)return;G.lock=true;if(G.st&&G.tp){G.st.P[G.phase==='patk'?'secA':'secD']+=(tnow()-G.tp)/1000;G.tp=0}G.upMode=false;G.repMode=false;G.bm=null;stopTimer();
   const v=impact('P',s.c,s.a,s.s),desc=describe('P',s);G.dsc=desc+' = '+v;setArt('P',G.P.team[s.c].n);showMove('P',G.P.team[s.c],G.P.acts[s.a]);{const _c=G.P.team[s.c],_a=G.P.acts[s.a],_atk=G.phase==='patk';useCards('P',s);if(_atk)artEarn('P',_c,_a,v)}applyRep('P');G.sel={c:null,a:null,s:null};
   if(G.phase==='patk'){G.atk=v;setImp('impA',v);flash('impA');log('You attack: '+desc+' = '+v);$('phase').textContent='Ryo is thinking…';$('detail').textContent='';say(pick(LINES.think));render();
     setTimeout(()=>{aiPickRep();const b=bestAI(options('AI',G.AI.rep),'def',v)||bestAI(options('AI',null),'def',v);if(!b){G.AI.rep={C:null,A:null,S:null};setImp('impD',0);log('Ryo has no action cards – defends with 0.');return resolve('P','AI',v,0)}const dv=impact('AI',b.c,b.a,b.s);const dd=describe('AI',b);setArt('AI',G.AI.team[b.c].n);showMove('AI',G.AI.team[b.c],G.AI.acts[b.a]);useCards('AI',b);applyRep('AI');
@@ -768,7 +769,7 @@ function mkSt(){return{ar:0,dr:0,dmg:0,bigA:0,bigB:0,pe:0,swc:0,swb:0,rvc:0,rvb:
 function gain(side,n){G[side].pts+=n;if(G.st&&n>0)G.st[side].pe+=n}
 function stPlay(att,def,a,d){if(G.st.la!==att){G.st.la=att;G.st.h=(G.st.h||0)+1}const S=G.st;if(!S)return;S[att].ar++;S[def].dr++;S[att].dmg+=a;if(a>S[att].bigA)S[att].bigA=a;if(d>=a&&d>S[def].bigB)S[def].bigB=d;
   [[att,a],[def,d]].forEach(([sd,v])=>{const pl=G.pl[sd],t=S[sd];if(!pl)return;t.pl++;if(pl.sk==='add')t.spA++;if(pl.sk==='burn')t.burn++;const k=Math.min(2,pl.st||0);if(pl.mxd){t.mx[k]++;if(pl.sk==='add')t.mxs[k]++}t.imp[pl.c]=(t.imp[pl.c]||0)+v})}
-function endStats(win){const S=G.st,P=S.P,A=S.AI,tm=Math.round((Date.now()-G.t00)/1000),tri=a=>a.join(' / '),pc=t=>t.pl?Math.round(100*t.spA/t.pl)+'%':'–';
+function endStats(win){const S=G.st,P=S.P,A=S.AI,tm=Math.round((tnow()-G.t00)/1000),tri=a=>a.join(' / '),pc=t=>t.pl?Math.round(100*t.spA/t.pl)+'%':'–';
   const top=t=>{let b=null;for(const k in t.imp)if(!b||t.imp[k]>t.imp[b])b=k;return b?{n:b,v:t.imp[b]}:null};
   const tile=(t,lbl,w)=>{const x=top(t);return '<div class="etc '+(w?'w':'l')+'"><i>'+lbl+'</i>'+(x?(BG[x.n]?'<img src="'+BG[x.n]+'" alt="">':'')+'<b>'+x.n+'</b><span>'+Math.round(x.v)+' impact</span>':'<span>–</span>')+'</div>'};
   const sec=x=>Math.round(x.secA)+' / '+Math.round(x.secD),ft=Math.floor(tm/60)+':'+String(tm%60).padStart(2,'0'),rounds=Math.ceil((S.h||0)/2);
@@ -1073,15 +1074,17 @@ function evShow(ev,done,off){
   ov.onclick=end;at(hold,end)}
 function evSeq(list,done){const l=list.slice();(function nx(){const e=l.shift();if(!e)return done();evShow(e,nx)})()}
 /* boost menu */
-const BOPT=[{k:'charge',t:'Charge',c:1,g:'★'},{k:'twice',t:'Attack twice',c:1,g:'2×'},{k:'swap',t:'Swap',c:1,g:'⇄'},{k:'revive',t:'Revive',c:2,g:'+'}];
+const BOPT=[{k:'charge',t:'Charge',c:1,g:'★'},{k:'twice',t:'Attack twice',c:1,g:'2×'},{k:'swap',t:'Swap',c:1,g:'⇄'},{k:'revive',t:'Revive',c:2,g:'+'},{k:'hand',t:'Refresh Hand',c:1,g:'⟳'}];
 function ringSVG(){const R=19,C=2*Math.PI*R,seg=C/3;let a='';for(let i=0;i<3;i++)a+=`<circle cx="23" cy="23" r="${R}" fill="none" stroke="var(--gold)" stroke-width="4" stroke-dasharray="${seg-3} ${C-seg+3}" stroke-dashoffset="${-i*seg}" transform="rotate(-90 23 23)"/>`;return `<svg viewBox="0 0 46 46">${a}</svg>`}
 function bAvail(k){const P=G.P,c=k==='revive'?2*NEED:NEED;if(P.pts<c)return false;
   if(k==='charge')return P.team.some(t=>(t.ch||0)<2);
   if(k==='twice')return !G.bonus.P&&!G.second;
   if(k==='swap')return P.team.length>0;
+  if(k==='hand')return !G.online;
   if(k==='revive')return P.team.length<(G.cfg.n||4);return false}
 function boostDo(){if(!G||G.lock||!G.bm||G.phase!=='patk')return;const t=G.bm,P=G.P,ci=G.sel.c,_old=ci!=null?P.team[ci]:null;
-  if(!bAvail(t))return;if((t==='charge'||t==='swap')&&(ci==null||!P.team[ci]))return;
+  if(!bAvail(t))return;if(t==='hand'){G.bm=null;P.pts-=NEED;const oa=P.acts.slice(),os=P.specs.slice();P.acts=oa.map(x=>draw('A','P')||x);P.specs=os.map(x=>draw('S','P')||x);oa.forEach(x=>discard('A',x));os.forEach(x=>discard('S',x));G.st.P.hr=(G.st.P.hr||0)+1;log('You use a Boost to refresh your whole hand.');$('detail').textContent='Hand refreshed – 4 new Actions and 4 new Specials.';G.sel={c:null,a:null,s:null};return render()}
+  if((t==='charge'||t==='swap')&&(ci==null||!P.team[ci]))return;
   if(t==='charge'&&(P.team[ci].ch||0)>=2)return;
   G.bm=null;
   if(G.online){G.sel={c:null,a:null,s:null};if(t==='twice')obSend({type:'double'});else if(t==='charge')obSend({type:'charge',c:ci});else if(t==='swap')obSend({type:'swap',c:ci});else obSend({type:'revive'});return}
