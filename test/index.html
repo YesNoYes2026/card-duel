@@ -591,6 +591,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
     <div class="opt">Action table (art look)</div><div class="seg" data-k="tbl"><button data-v="list">List</button><button data-v="tot">List + total</button><button data-v="off">Off</button></div>
     <div class="opt">Special text</div><div class="seg" data-k="stx"><button data-v="char">By character</button><button data-v="spec">By speciality</button></div>
     <div class="opt">Deck</div><div class="seg" data-k="deck"><button data-v="shared">Shared · reshuffle</button><button data-v="noreshuffle">No reshuffle</button><button data-v="personal">Personal</button></div>
+    <div class="opt">Opponent</div><div class="seg" data-k="ai"><button data-v="academy">Academy</button><button data-v="genin">Genin</button><button data-v="chunin">Chunin</button><button data-v="jonin">Jonin</button><button data-v="kage">Kage</button></div>
     <div class="opt">Artifacts (Naruto · offline)</div><div class="seg" data-k="art"><button data-v="off">Off</button><button data-v="auto">Auto</button><button data-v="manual">Manual</button></div>
     <div class="opt">Artifact chance</div><div class="seg" data-k="ach"><button data-v="std">Standard · hit 14+</button><button data-v="high">More often · hit 13+</button></div>
     <div class="opt">Clash pop-up</div><div class="seg" data-k="clash"><button data-v="full">Full</button><button data-v="quick">Quick</button><button data-v="off">Off</button></div>
@@ -604,7 +605,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
     <li><b>Boost:</b> block by more than you need, or sacrifice more Strength than the gap, and the extra fills your Boost ring. Spend 1 Boost to Charge a character (+2, up to twice), attack twice, or swap a character for a new one. Spend 2 Boosts to revive a character (if your team has room).</li>
     <li><b>Refresh:</b> each turn, replace one action and one special for free.</li></ol>
     <p style="text-align:center">Press and hold any card to see it in full.</p></details>
-  <div id="ver" style="text-align:center;font:600 11px Poppins,sans-serif;color:#fff;opacity:.85;padding:2px 0 6px">v6.15</div>
+  <div id="ver" style="text-align:center;font:600 11px Poppins,sans-serif;color:#fff;opacity:.85;padding:2px 0 6px">v6.16</div>
 </div></div>
 <div id="zoom" class="hide"><div id="zoomBody"></div></div>
 <div class="ov hide" id="camp"><div id="campIn"></div></div>
@@ -639,7 +640,7 @@ think:['Hmm… let me see what you’ve left me.','Cute attack. Watch this.','I�
 idle:['Still reading the cards?','I could make tea while you decide.','Take your time. I’m winning anyway.','Need me to explain the rules again?']};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const $=id=>document.getElementById(id);
-const PRESETS={easy:{t:60,n:4,calc:'on',hint:'off',ht:'strong',rs:'hand',dead:'on',deck:'shared',look:'art',tbl:'off',stx:'char',art:'off',ach:'std',clash:'full',cview:'comic'},hard:{t:60,n:4,calc:'off',hint:'off',ht:'strong',rs:'off',dead:'off',deck:'shared',look:'art',tbl:'list',stx:'spec',art:'off',ach:'std',clash:'quick',cview:'comic'}};
+const PRESETS={easy:{t:60,n:4,ai:'chunin',calc:'on',hint:'off',ht:'strong',rs:'hand',dead:'on',deck:'shared',look:'art',tbl:'off',stx:'char',art:'off',ach:'std',clash:'full',cview:'comic'},hard:{t:60,n:4,ai:'chunin',calc:'off',hint:'off',ht:'strong',rs:'off',dead:'off',deck:'shared',look:'art',tbl:'list',stx:'spec',art:'off',ach:'std',clash:'quick',cview:'comic'}};
 const RCOST={C:3,A:0,S:0};
 let HID=0,HT=0;function tnow(){return Date.now()-HID-(HT?Date.now()-HT:0)}document.addEventListener('visibilitychange',()=>{if(document.hidden){if(!HT)HT=Date.now()}else if(HT){HID+=Date.now()-HT;HT=0}});
 function artDiv(n){if(!G||G.cfg.look!=='art')return '';return ART[n]?`<div class="art" style="background-image:url(${ART[n]})"></div>`:'<div class="art none"></div>'}
@@ -709,7 +710,8 @@ function options(side,excl){const P=G[side],o=[],fx=(G.fx&&side!==G.att&&G.fx[G.
 function best(opts,mode,target){if(!opts.length)return null;if(mode==='atk'||mode==='max')return opts.reduce((b,o)=>o.u>b.u?o:b);
   const ok=opts.filter(o=>o.v>=target);if(ok.length)return ok.reduce((b,o)=>(o.v<b.v||(o.v===b.v&&o.s===null&&b.s!==null))?o:b);return opts.reduce((b,o)=>o.v>b.v?o:b)}
 
-function bestAI(opts,mode,target){if(G&&G.cfg.ai==='easy'&&opts.length){
+function bestAI(opts,mode,target){const _L=G?lvlOf():'chunin';if((_L==='jonin'||_L==='kage')&&opts.length&&!(G.cfg.ab||'').includes(mode==='atk'?'noatk':'nodef'))return planPick('AI',_L,opts,mode,target);if(_L==='genin'&&opts.length&&Math.random()<.12){if(mode==='atk'){const so=opts.slice().sort((x,y)=>y.u-x.u);return so[Math.floor(Math.random()*Math.ceil(so.length/2))]}return opts[Math.floor(Math.random()*opts.length)]}
+  if(G&&_L==='academy'&&opts.length){
   const r=()=>opts[Math.floor(Math.random()*opts.length)];
   if(mode==='atk')return best([r(),r()],mode,target);
   if(Math.random()<.75)return r()}
@@ -737,7 +739,7 @@ function applyRep(side){const P=G[side],r=P.rep;P.rep={C:null,A:null,S:null};con
   if(r.C!=null&&P.team[r.C]){const old=P.team[r.C];P.team[r.C]=null;const n=draw('C',side);if(n){discard('C',old);P.team[r.C]=n;log(who+' replace '+old.n+' with '+n.n+'.')}else P.team[r.C]=old}
   if(r.A!=null&&P.acts[r.A]){const old=P.acts[r.A];P.acts[r.A]=null;const n=draw('A',side);if(n){discard('A',old);P.acts[r.A]=n;log(who+' replace an action.')}else P.acts[r.A]=old}
   if(r.S!=null&&P.specs[r.S]){const old=P.specs[r.S];P.specs[r.S]=null;const n=draw('S',side);if(n){discard('S',old);P.specs[r.S]=n;log(who+' replace a special.');G.st[side].rep++}else P.specs[r.S]=old}}
-function aiPickRep(){const P=G.AI;P.rep={C:null,A:null,S:null};let idx=P.specs.findIndex(s=>s&&s.k==='add'&&!P.team.some(ch=>specInfo(ch,s,P.team).ok));if(idx>=0)P.rep.S=idx;
+function aiPickRep(sd){sd=sd||'AI';const P=G[sd];P.rep={C:null,A:null,S:null};let idx=P.specs.findIndex(s=>s&&s.k==='add'&&!P.team.some(ch=>specInfo(ch,s,P.team).ok));if(idx>=0)P.rep.S=idx;
   let w=-1,wv=99;P.acts.forEach((a,i)=>{if(!a)return;const m=Math.max(...P.team.map(ch=>actVal(ch,a)));if(m<wv){wv=m;w=i}});if(wv<=4&&w>=0&&P.pts>=1)P.rep.A=w;
   }
 function refill(sides){for(const side of(sides||['P','AI'])){const P=G[side];P.acts.forEach((x,i)=>{if(!x)P.acts[i]=draw('A',side)});P.specs.forEach((x,i)=>{if(!x)P.specs[i]=draw('S',side)})}}
@@ -762,8 +764,49 @@ function next(){if(!G||G.online||G.left)return;setArt('P');setArt('AI');const ke
   G.phase='aiatk';say(pick(LINES.think));$('phase').textContent='Ryo is attacking…';$('detail').textContent='';setImp('impA','–');setImp('impD','–');render();
   setTimeout(()=>{G.fx={P:{},AI:{}};G.sv={P:0,AI:0};G.pl={P:null,AI:null};const _ev=[];aiSpend(_ev);aiUtil(_ev);evSeq(_ev,()=>{aiPickRep();const b=bestAI(options('AI',G.AI.rep),'atk')||bestAI(options('AI',null),'atk');if(!b){log('Ryo has no action cards left.');return end(true)}const v=impact('AI',b.c,b.a,b.s);G.atk=v;setArt('AI',G.AI.team[b.c].n);showMove('AI',G.AI.team[b.c],G.AI.acts[b.a]);log('Ryo attacks: '+describe('AI',b)+' = '+v);{const _c=G.AI.team[b.c],_a=G.AI.acts[b.a];useCards('AI',b);artEarn('AI',_c,_a,v)}applyRep('AI');
     setImp('impA',v);flash('impA');if(v>=14)say(pick(LINES.big));playerTurn('def')})},AIDELAY)}
-function aiUtil(evs){const P=G.AI,add=e=>{if(e&&evs)evs.push(e)};P.specs.forEach((s,i)=>{if(!utilOK('AI',s))return;if(s.k==='revive'&&P.team.length<G.cfg.n)add(useUtil('AI',i));else if(s.k==='swap'&&P.team.length>1){let w=0;P.team.forEach((t,j)=>{if(power(t)<power(P.team[w]))w=j});if(power(P.team[w])<5)add(useUtil('AI',i,w))}})}
-function aiSpend(evs){const P=G.AI;if(P.pts<NEED)return;if(G.cfg.ai==='easy'&&Math.random()<.5)return;const cand=P.team.filter(t=>(t.ch||0)<2);if(!cand.length&&(G.second||G.bonus.AI))return;P.pts-=NEED;
+
+/* ===== AI levels: Academy < Genin < Chunin (Ryo) < Jonin < Kage ===== */
+function lvlOf(){const a=G&&G.cfg.ai;return a==='easy'||a==='academy'?'academy':(a==='genin'||a==='jonin'||a==='kage')?a:'chunin'}
+let _avgP=null;function avgPow(){if(_avgP&&_avgP.w===D)return _avgP.v;const v=D.C.reduce((x,c)=>x+power(c),0)/D.C.length;_avgP={w:D,v};return v}
+function kRand(a,k){const r=a.slice(),o=[];for(let i=0;i<k&&r.length;i++)o.push(r.splice(Math.floor(Math.random()*r.length),1)[0]);return o}
+function oppSamples(side,n){const O=G[side==='P'?'AI':'P'],out=[];if(!O.team.length)return[0];
+  for(let k=0;k<n;k++){const acts=kRand(D.A,4),sp=kRand(D.S,4);let m=0;for(const ch of O.team)for(const a of acts){const b=actVal(ch,a);let bm=b;for(const x of sp){const i=specInfo(ch,x,O.team);if(i.val>0&&b+i.val>bm)bm=b+i.val}if(bm>m)m=bm}out.push(m)}return out}
+function lossUnits(side,gap){const O=G[side==='P'?'AI':'P'],T=O.team;if(gap<=0)return 0;const tot=T.reduce((x,t)=>x+t.s,0);if(tot<gap)return 50;const idx=bestSubset(T,gap,1,-1),ss=idx.reduce((x,i)=>x+T[i].s,0);return idx.length+0.15*ss}
+function atkScore(side,o,S){const v=o.u;let e=0;for(const d of S){e+=d>=v?-0.04*(d-v):lossUnits(side,v-d)}e/=S.length;const kp=(G.cfg.kap!=null?G.cfg.kap:0.15),T=G[side].team,ac=G[side].acts[o.a];if(o.s!=null)e-=0.12*(o.u-o.v);if(ac)e-=kp*(T.reduce((x,t)=>x+actVal(t,ac),0)/T.length);return e}
+function planPick(side,L,opts,mode,target){if(!opts.length)return null;
+  if(mode==='def'){const T=G[side].team,kd=G.cfg.kd!=null?G.cfg.kd:0.1,ws=G.cfg.ws!=null?G.cfg.ws:0.12,tot=T.reduce((x,t)=>x+t.s,0);let bo=null,bs=-1e9;
+    for(const o of opts){const gap=target-o.v;let sc=0;
+      if(gap>0){if(tot<gap)sc=-50;else{const idx=bestSubset(T,gap,1,-1),ss=idx.reduce((x,i)=>x+T[i].s,0);sc=-(idx.length+0.15*ss)+ws*(ss-gap)}}
+      const ac=G[side].acts[o.a];if(ac)sc-=kd*(T.reduce((x,t)=>x+actVal(t,ac),0)/T.length);if(o.s!=null)sc-=0.12*(o.u-o.v)+0.05;
+      if(sc>bs){bs=sc;bo=o}}
+    return bo}
+  const S=oppSamples(side,L==='kage'?70:32),sc=opts.map(o=>({o,sc:atkScore(side,o,S)}));sc.sort((a,b)=>b.sc-a.sc);let top=sc[0];
+  if(L==='kage'&&!(G.cfg.ab||'').includes('nohoard')&&G[side].pts<NEED&&G[side==='P'?'AI':'P'].team.length>=2&&top.o.u>=14&&top.sc<40){
+    const alt=sc.find(x=>x.o.a!==top.o.a&&(top.o.s==null||x.o.s!==top.o.s));if(alt&&alt.sc>=0.6*top.sc)top=alt}
+  return top.o}
+function planBoost(side,L){const P=G[side],T=P.team,n=G.cfg.n||4,pts=P.pts;if(pts<NEED||!T.length)return null;
+  const opts=options(side,null);let w=0;T.forEach((t,j)=>{if(power(t)<power(T[w]))w=j});const ap=avgPow();
+  if(L==='kage'&&!(G.cfg.ab||'').includes('notwice')&&!G.bonus[side]&&!G.second&&opts.length>1){const S=oppSamples(side,60),sc=opts.map(o=>({o,sc:atkScore(side,o,S)})).sort((a,b)=>b.sc-a.sc),a1=sc[0],a2=sc.find(x=>x.o.a!==a1.o.a&&(a1.o.s==null||x.o.s!==a1.o.s));
+    if(a2&&a1.sc+a2.sc-a1.sc>=1.4&&a2.sc>=1.2&&a1.sc>=1.2)return{k:'twice'}}
+  const nr=(G.cfg.ab||'').includes('norev');
+  if(!nr&&T.length<n&&pts>=2*NEED&&T.length<=2)return{k:'revive'};
+  const best=opts.reduce((b,o)=>o.u>b?o.u:b,0);
+  if(best<(G.cfg.hb!=null?G.cfg.hb:6)&&!(G.cfg.ab||'').includes('nohand'))return{k:'hand'};
+  const wait=false;
+  if(T.length>=2&&!(G.cfg.ab||'').includes('noswap')&&power(T[w])<ap-(wait?3:1.5))return{k:'swap',ci:w};
+  if(!nr&&T.length<n&&pts>=2*NEED)return{k:'revive'};
+  if(wait)return null;
+  const cand=T.map((t,i)=>({t,i})).filter(x=>(x.t.ch||0)<2);if(cand.length){const b=cand.reduce((m,x)=>power(x.t)>power(m.t)?x:m);return{k:'charge',ci:b.i}}
+  return null}
+function aiPlanSpend(evs,L){const P=G.AI;for(let r=0;r<2&&P.pts>=NEED;r++){const pl=planBoost('AI',L);if(!pl)return;const T=P.team;
+    if(pl.k==='charge'){const t=T[pl.ci];P.pts-=NEED;t.ch=(t.ch||0)+1;G.st.AI[t.ch===2?'sch':'ch']++;log('Ryo '+(t.ch===2?'supercharges ':'charges ')+t.n+' ('+cb(t.ch)+').');say(pick(LINES.upgrade));evs&&evs.push({k:'charge',side:'AI',ch:t,lvl:t.ch})}
+    else if(pl.k==='twice'){P.pts-=NEED;G.bonus.AI=true;G.st.AI.tw++;log('Ryo will attack twice.');say(pick(LINES.bonus));evs&&evs.push({k:'twice',side:'AI'})}
+    else if(pl.k==='swap'){const nw=draw('C','AI');if(!nw)return;P.pts-=NEED;G.st.AI.swb++;const old=T[pl.ci];discard('C',old);T[pl.ci]=nw;log('Ryo uses a Boost to swap '+old.n+' for '+nw.n+'.');evs&&evs.push({k:'swap',side:'AI',old,nw})}
+    else if(pl.k==='revive'){const nw=draw('C','AI');if(!nw)return;P.pts-=2*NEED;G.st.AI.rvb++;T.push(nw);log('Ryo uses 2 Boosts to revive: '+nw.n+' joins.');evs&&evs.push({k:'revive',side:'AI',nw})}
+    else if(pl.k==='hand'){P.pts-=NEED;const oa=P.acts.slice(),os=P.specs.slice();P.acts=oa.map(x=>draw('A','AI')||x);P.specs=os.map(x=>draw('S','AI')||x);oa.forEach(x=>discard('A',x));os.forEach(x=>discard('S',x));G.st.AI.hr=(G.st.AI.hr||0)+1;log('Ryo refreshes his whole hand.')}
+    else return}}
+function aiUtil(evs,sd){sd=sd||'AI';const P=G[sd],add=e=>{if(e&&evs)evs.push(e)};P.specs.forEach((s,i)=>{if(!utilOK(sd,s))return;if(s.k==='revive'&&P.team.length<G.cfg.n)add(useUtil(sd,i));else if(s.k==='swap'&&P.team.length>1){let w=0;P.team.forEach((t,j)=>{if(power(t)<power(P.team[w]))w=j});if(power(P.team[w])<5)add(useUtil(sd,i,w))}})}
+function aiSpend(evs){const P=G.AI;if(P.pts<NEED)return;const _L=lvlOf();if((_L==='jonin'||_L==='kage')&&!(G.cfg.ab||'').includes('noboost'))return aiPlanSpend(evs,_L);if((_L==='academy'||_L==='genin')&&Math.random()<(_L==='genin'?.3:.5))return;const cand=P.team.filter(t=>(t.ch||0)<2);if(!cand.length&&(G.second||G.bonus.AI))return;P.pts-=NEED;
   if(cand.length){const t=cand.reduce((b,x)=>power(x)>power(b)?x:b);t.ch=(t.ch||0)+1;G.st.AI[t.ch===2?'sch':'ch']++;log('Ryo '+(t.ch===2?'supercharges ':'charges ')+t.n+' ('+cb(t.ch)+').');say(pick(LINES.upgrade));if(evs)evs.push({k:'charge',side:'AI',ch:t,lvl:t.ch})}else{G.bonus.AI=true;G.st.AI.tw++;log('Ryo will attack twice.');say(pick(LINES.bonus));if(evs)evs.push({k:'twice',side:'AI'})}}
 function mkSt(){return{ar:0,dr:0,dmg:0,bigA:0,bigB:0,pe:0,swc:0,swb:0,rvc:0,rvb:0,ch:0,sch:0,tw:0,pl:0,spA:0,burn:0,rep:0,mx:[0,0,0],mxs:[0,0,0],secA:0,secD:0,imp:{},cu:0,on:new Set()}}
 function gain(side,n){G[side].pts+=n;if(G.st&&n>0)G.st[side].pe+=n}
@@ -783,7 +826,7 @@ function endStats(win){const S=G.st,P=S.P,A=S.AI,tm=Math.round((tnow()-G.t00)/10
   const card='<div class="fss"><div><i>Rounds</i><b>'+rounds+'</b></div><div><i>Fight time</i><b>'+ft+'</b></div><div><i>Characters Used</i><b>'+P.cu+'</b></div></div><h2>Fight Stats</h2><table><colgroup><col style="width:22px"><col><col style="width:58px"><col style="width:58px"><col style="width:58px"></colgroup><thead><tr><th>#</th><th>Stat</th><th>This fight</th><th>All time</th><th>Record</th></tr></thead><tbody>'
    +C.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+r[0]+'</td><td id="fsT'+i+'">'+r[1]+'</td><td id="fsA'+i+'">·</td><td id="fsR'+i+'">·</td></tr>').join('')+'</tbody></table><p id="fsN" class="fsn"></p>';
   const bg=1+Math.floor(Math.random()*5);
-  G.fsRow={world:G.cfg.world||'naruto',ai:G.cfg.ai||'easy',win:!!win,rounds,secs:tm,chars:P.cu,dmg:P.dmg,big_a:P.bigA,ch:P.ch,sch:P.sch,hit_n:P.spA,hit_d:P.pl,maxed:mx};
+  G.fsRow={world:G.cfg.world||'naruto',ai:lvlOf(),win:!!win,rounds,secs:tm,chars:P.cu,dmg:P.dmg,big_a:P.bigA,ch:P.ch,sch:P.sch,hit_n:P.spA,hit_d:P.pl,maxed:mx};
   return '<div class="fsc" style="background-image:linear-gradient(rgba(8,10,28,.55),rgba(8,10,28,.86)),url(img/fs'+bg+'.webp)">'+card+'</div><h2 class="fsh">Full Stats</h2>'+tbl()+'<div class="etr"><p>'+(L.length+1)+' · Top character by total impact</p><div>'+tile(P,'You',win)+tile(A,'Ryo',!win)+'</div></div>'}
 async function fsLoad(){const r=G&&G.fsRow;if(!r)return;const N=t=>{const e=$('fsN');if(e)e.textContent=t};
   try{const sb=window.CDsb;const u=sb&&(await sb.auth.getUser()).data.user;
