@@ -3,6 +3,7 @@ Version = 5.N, counted up from the repo commit count on 17 Dec (54 commits then)
 
 | Version | Date | Where | What |
 |---|---|---|---|
+| 6.17 | 2026-12-25 | test | Fight Stats card says which opponent level (and world) All time / Record are for |
 | 6.16 | 2026-12-23 | test | AI levels: Academy, Genin, Chunin (= old Ryo), Jonin, Kage; Opponent selector in Customize (Fun/Expert stay Chunin). Jonin/Kage: smarter defence, boost planner (charge/swap/revive/refresh), expected-value attacks; Kage adds hoarding + attack-twice finisher |
 | 6.15 | 2026-12-23 | test | Fight clock pauses when you leave the page; new boost power Refresh Hand (1 Boost, replaces all 4 Actions + 4 Specials); artifacts off by default in Fun, Expert and Customize (still selectable) |
 | 6.14 | 2026-12-20 | test | Fight Stats card: top strip (Rounds, Fight time, Characters Used), This fight / All time / Record per world and AI level, saved to your account (table fight_stats); Rounds = two clashes (each side attacks once), Full Stats row 1 renamed Attacks |
